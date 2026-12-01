@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Preguntas frecuentes al final de una nota: sección visible + FAQPage (JSON-LD) + índice lateral + fecha.
+Uso: python3 scripts/faq.py  (las preguntas viven en FAQS; cada respuesta sale de lo que ya dice la nota)"""
+import json, re, sys, os, datetime
+HOY = datetime.date.today()
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+FECHA_TXT = f"Actualizado el {HOY.day} de {MESES[HOY.month-1]} de {HOY.year}"
+FAQS = {
+ "vale-la-pena-lightning-lane": ('<p><strong>Empezar mi plan →</strong></p>', [
+  ("¿Cuándo se reserva Lightning Lane?", "Con hotel de Disney, desde 7 días antes del check-in y para toda la estadía (hasta 14 días). Sin hotel de Disney, desde 3 días antes del primer día de la entrada. Siempre a partir de las 7:00 hora del Este."),
+  ("¿Qué diferencia hay entre Multi Pass y Single Pass?", "Con el Multi Pass eligen 3 atracciones por adelantado en un parque. El Single Pass es para las atracciones más pedidas, que no entran en el Multi Pass, y se paga una por una."),
+  ("¿Cuánto cuesta Lightning Lane?", "El precio cambia según el día y el parque, y lo ven en la app de Disney antes de pagar. Por eso conviene guardarlo para los días más llenos."),
+  ("¿Hace falta comprarlo para todos los días?", "No. Elijan los 1 o 2 días más llenos del viaje. En días tranquilos, y si llegan a la apertura, se arreglan muy bien sin él."),
+ ]),
+ "alturas-minimas-disney": ('<hr />', [
+  ("¿Cuál es la primera montaña rusa para los más chicos?", "The Barnstormer, en Magic Kingdom, desde 89 cm (35\")."),
+  ("¿Qué altura piden Seven Dwarfs Mine Train y Big Thunder Mountain?", "Las dos piden 97 cm (38\"). Desde esa altura se abre medio Disney: también Slinky Dog Dash y Kali River Rapids."),
+  ("¿Con qué altura puede subir a todo en Disney World?", "Con 122 cm (48\") pueden subir a todo lo de los 4 parques. La única excepción es manejar solos en Tomorrowland Speedway, que pide 137 cm."),
+  ("¿Qué hacemos si un hermano llega y el otro no?", "Usen el Rider Switch (cambio de padres): un adulto espera con el que no llega, el resto sube y después cambian, sin hacer toda la fila de nuevo. Se pide al personal de la entrada de la atracción."),
+ ]),
+ "cuanto-cuesta-disney-2027": ('<figure class="foto"><img src="/fotos/commons/disney-skyliner-october-2019.jpg"', [
+  ("¿Cuánto sale una entrada a Disney en 2027?", "Un día en un parque va de USD 119 a USD 219, más impuestos, según el día y el parque. En las fiestas de fin de 2027 llega a USD 229 en Magic Kingdom y EPCOT."),
+  ("¿Cuáles son los meses más baratos para ir a Disney?", "Agosto y septiembre tienen las entradas más baratas del año. Los días más caros caen en las fiestas."),
+  ("¿Cuánto cuesta un día en Epic Universe?", "Arranca en USD 139 más impuestos y cambia según la fecha. Con entradas de 3 días o más pueden volver a Epic varios días."),
+  ("¿Cómo bajamos el presupuesto sin perder la magia?", "Muevan las fechas uno o dos días, usen Lightning Lane solo en los días más llenos, tomen un día libre cada tres de parque y lleven desayuno y snacks propios."),
+ ]),
+ "cuantos-dias-disney-universal": ('<figure class="foto"><img src="/fotos/commons/disney-skyliner-and-epcot-international-gateway.jpg"', [
+  ("¿Cuántos días hacen falta para Disney World?", "Para una primera visita, al menos 5 o 6 días completos. Así conocen los cuatro parques sin correr."),
+  ("¿Y para Disney y Universal en el mismo viaje?", "Unos 10 días: los 4 parques de Disney, los 3 de Universal (Epic Universe merece su día propio), un día libre en el medio, la llegada y la vuelta."),
+  ("¿Alcanza con 3 o 4 días?", "Alcanza si eligen. Con chicos chicos, Magic Kingdom es indispensable; con adolescentes fanáticos de la acción, Universal. Lo que no funciona es querer hacer 7 parques en 4 días."),
+  ("¿Cada cuánto conviene tomarse un día libre?", "Uno cada 3 días de parque. Desde el cuarto día seguido el cansancio se nota, sobre todo en los más chicos y en los abuelos."),
+ ]),
+ "disney-world-primera-vez-guia-familias": ('<h2 id="armen-su-plan-en-2-minutos">', [
+  ("¿Cuántos parques tiene Disney World?", "Cuatro parques temáticos (Magic Kingdom, EPCOT, Hollywood Studios y Animal Kingdom) y dos parques de agua. Universal Orlando suma otros tres: Universal Studios Florida, Islands of Adventure y Epic Universe."),
+  ("¿Qué ventaja tiene dormir en un hotel de Disney?", "Dos concretas: entran 30 minutos antes a cualquier parque, todos los días, y reservan Lightning Lane desde 7 días antes del check-in (sin hotel de Disney, desde 3 días antes)."),
+  ("¿Con cuánta anticipación se reservan los restaurantes de Disney?", "60 días antes. Los de Universal se pueden reservar con más tiempo, unos 6 meses antes."),
+  ("¿Hace falta hablar inglés?", "No hace falta hablarlo perfecto. Hay mapas en español y mucho personal que habla español."),
+ ]),
+}
+def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
+os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
+for nota, (ancla, qs) in FAQS.items():
+    f = f"blog/{nota}/index.html"; s = open(f, encoding="utf-8").read()
+    if 'id="preguntas-frecuentes"' in s: print("ya tiene:", nota); continue
+    assert s.count(ancla) >= 1, (nota, ancla)
+    bloque = '<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>\n' + "".join(f'<h3 id="{slug(q)}">{q}</h3>\n<p>{a}</p>\n' for q, a in qs)
+    i = s.index(ancla, s.index('<div class="cuerpo">')); s = s[:i] + bloque + s[i:]
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}
+    s = s.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script></head>", 1)
+    s = re.sub(r'(<nav class="lat-caja lat-indice"[^>]*>.*?)(</ol>)', lambda m: m.group(1) + '<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>' + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'"dateModified": "[\d-]+"', f'"dateModified": "{HOY}"', s)
+    s = re.sub(r'Actualizado el \d+ de \w+ de \d{4}', FECHA_TXT, s)
+    open(f, "w", encoding="utf-8").write(s)
+    sm = open("sitemap.xml", encoding="utf-8").read()
+    sm = re.sub(rf"(/blog/{nota}/</loc><lastmod>)[\d-]+", rf"\g<1>{HOY}", sm)
+    open("sitemap.xml", "w", encoding="utf-8").write(sm)
+    print("OK", nota, len(qs))

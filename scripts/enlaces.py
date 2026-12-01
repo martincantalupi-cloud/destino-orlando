@@ -34,7 +34,9 @@ for f in sorted(glob.glob("blog/*/index.html")):
     cuerpo = s[a:b]
     globals()["puestos"] = 0
     ya = set(re.findall(r'href="/blog/([^"/#]+)/?', cuerpo))
-    puestos = 0
+    # tope total por nota: cuenta los enlaces en contexto que ya tiene (antes de la caja final)
+    antes_cta = cuerpo.split('<div class="cta">')[0]
+    puestos = len(re.findall(r'href="/blog/[^"]+"', antes_cta))
     def en_bloque(m):
         global puestos
         blk = m.group(0)
