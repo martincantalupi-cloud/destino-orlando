@@ -36,6 +36,36 @@ FAQS = {
   ("¿Con cuánta anticipación se reservan los restaurantes de Disney?", "60 días antes. Los de Universal se pueden reservar con más tiempo, unos 6 meses antes."),
   ("¿Hace falta hablar inglés?", "No hace falta hablarlo perfecto. Hay mapas en español y mucho personal que habla español."),
  ]),
+ "dormir-dentro-o-fuera-de-disney": ('<h2 id="nuestro-consejo">', [
+  ("¿Qué ventajas tiene alojarse en un hotel de Disney?", "Tres concretas: entran 30 minutos antes a cualquiera de los 4 parques, todos los días; reservan Lightning Lane desde 7 días antes del check-in para toda la estadía, y reservan los restaurantes de todo el viaje 60 días antes de llegar."),
+  ("¿Por qué elegir un hotel fuera de Disney?", "Por precio y espacio: por lo general sale menos por noche, y un departamento o una casa con cocina y un cuarto para cada uno rinde mucho en familias grandes."),
+  ("¿Con cuántos días de parque conviene el hotel de Disney?", "Desde 4 días de parques de Disney, la media hora extra de cada mañana y las filas rápidas reservadas antes empiezan a pesar mucho en la cuenta."),
+  ("¿Y si también van a Universal?", "Un hotel entre los dos complejos les ahorra traslados. Si la mitad del viaje es Universal, otra opción es dividir: unas noches de cada lado."),
+ ]),
+ "fechas-mas-baratas-disney-2027": ('<h2 id="que-la-app-los-ayude-a-elegir">', [
+  ("¿Cuál es la época más barata para ir a Disney en 2027?", "Agosto y septiembre, con entradas desde USD 119 por día en un parque, más impuestos."),
+  ("¿Cuándo es más caro ir a Disney?", "En las fiestas de fin de año, cuando un día en un parque llega a USD 229."),
+  ("¿Qué hay que tener en cuenta si van en agosto o septiembre?", "Hace calor fuerte y llueve más a la tarde. Lleguen a la apertura, descansen al mediodía, lleven agua, gorra y poncho, y guarden las atracciones bajo techo para las horas de más sol."),
+  ("¿Precio más bajo quiere decir menos gente?", "Casi siempre: el precio de cada día es una pista de cuánta gente espera Disney. Para elegir la semana, miren también nuestro semáforo de multitudes."),
+ ]),
+ "epic-universe-guia-primera-visita": ('<hr />', [
+  ("¿Cuándo abrió Epic Universe?", "El 22 de mayo de 2025. Es el parque más nuevo de Universal Orlando."),
+  ("¿Cuánto cuesta un día en Epic Universe?", "Arranca en USD 139 más impuestos y cambia según la fecha. Con entradas de 3 días o más pueden volver a Epic varios días."),
+  ("¿El Express de los hoteles de Universal sirve en Epic Universe?", "No. El Express Unlimited de Hard Rock, Portofino Bay y Royal Pacific no sirve en Epic. Ahí el Express se compra aparte, aunque se alojen en Helios Grand."),
+  ("¿Hace falta un día entero para Epic Universe?", "Sí: si tienen pocos días, Epic merece un día propio. Universal Studios e Islands of Adventure se combinan bien en otro, con Park-to-Park."),
+ ]),
+ "cuando-hay-menos-gente-disney": ('<h2 id="como-armamos-el-semaforo">', [
+  ("¿Cuál es la semana más llena del año en Disney?", "Del 26 de diciembre al 5 de enero. Los primeros días de enero pueden ser peores que Navidad."),
+  ("¿Qué semanas de enero y febrero de 2027 son tranquilas?", "Del 11 al 14 de enero y del 22 de febrero al 5 de marzo. Son las dos ventanas que más rinden en las vacaciones de verano del sur."),
+  ("¿Qué día de la semana hay menos gente en Disney?", "El miércoles es el mejor día y el lunes, el más lleno en todos los parques. En Magic Kingdom, eviten el lunes."),
+  ("¿Conviene ir a Disney en diciembre?", "Antes del 18, sí: los parques están decorados para las fiestas y todavía no llegan las multitudes de Navidad. Ojo con el lunes 14."),
+ ]),
+ "express-pass-universal-hoteles": ('<hr />', [
+  ("¿Qué hoteles de Universal incluyen el Express?", "Hard Rock Hotel, Portofino Bay Hotel y Royal Pacific Resort. Traen Express Unlimited, que sirve en Universal Studios Florida y en Islands of Adventure."),
+  ("¿El Express del hotel sirve en Epic Universe?", "No. En Epic Universe el Express se compra aparte, también para quienes se alojan en Helios Grand."),
+  ("¿El Express incluido sirve en Volcano Bay?", "No. Solo vale en Universal Studios Florida y en Islands of Adventure, hasta el cierre de los parques del día que se van."),
+  ("¿El Express funciona en el horario anticipado?", "No siempre. En Early Park Admission, que deja entrar hasta 1 hora antes, cuenten con hacer las primeras atracciones en la fila común."),
+ ]),
 }
 def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
