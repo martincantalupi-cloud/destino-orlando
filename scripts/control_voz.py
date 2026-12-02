@@ -7,7 +7,7 @@ PROHIBIDO = {
  "fecha de auditoría (leímos/chequeo/verificado el...)": r"[Ll]eímos el|[Cc]onsultamos el \d|chequeo del|chequead[oa]s? el|[Vv]erificad[oa]s? el|revisad[oa]s? el \d|leíd[oa] el",
  "'revisado/verificado contra fuentes oficiales'": r"(?:revisad|verificad|chequead)[oa]s? contra",
  "'confírmenlo' (máximo 0: usar 'denle una mirada a la web oficial')": r"[Cc]onfírm|[Cc]onfirmen en",
- "'Fuente:' suelto": r"\bFuentes?:",
+ "'Fuente:' suelto": r"\b[Ff]uentes?:",
  "fecha entre paréntesis en el texto": r"\([^()]{0,40}\b\d{1,2} (?:de )?\w+\.? (?:de )?20\d\d\)",
  "'base verificada' / 'a confirmar' / 'no lo tenemos'": r"base verificada|(?<!par)a confirmar|no l[oa] tenemos",
  "'la respuesta corta' / 'en resumen' / 'en conclusión'": r"[Ll]a respuesta corta|[Ee]n resumen,|[Ee]n conclusión",
