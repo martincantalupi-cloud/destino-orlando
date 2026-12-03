@@ -24,6 +24,7 @@ REGLAS = [
  (r"recuerdos", "truco-recuerdos-disney"),
  (r"errores", "errores-primera-vez-disney"),
  (r"mochila", "que-llevar-mochila-disney-universal"),
+ (r"cuánto se camina|kilómetros caminando", "cuanto-se-camina-disney"),
 ]
 MAX = 5
 BLOQUE = re.compile(r"(<p>.*?</p>|<li>.*?</li>)", re.S)
