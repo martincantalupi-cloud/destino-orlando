@@ -1,0 +1,25 @@
+{
+ "titulo_seo": "Lluvia en Disney y Universal: qué hacer si llueve",
+ "h1": "Lluvia en Disney y Universal: qué hacer cuando llueve en los parques",
+ "descripcion": "En Orlando la lluvia casi nunca arruina el día. Qué juegos cierran, cuáles siguen abiertos, qué pasa con Lightning Lane y cómo aprovechar las filas cortas.",
+ "hero": "main-street-rain-jtpi-5137-15454967755.jpg",
+ "hero_alt": "Main Street, U.S.A. y el castillo de Magic Kingdom bajo un cielo de tormenta",
+ "bajada_tarjeta": "Qué cierra, qué sigue abierto y por qué un día de lluvia puede ser el de filas más cortas del viaje.",
+ "relacionadas": [
+  "/blog/que-llevar-mochila-disney-universal/",
+  "/blog/vale-la-pena-lightning-lane/",
+  "/blog/cuando-hay-menos-gente-disney/"
+ ],
+ "enlazar_desde": {
+  "/blog/que-llevar-mochila-disney-universal/": "<strong>¿Y si llueve?</strong> Les contamos <a href=\"/blog/lluvia-disney-universal-orlando/\">qué juegos cierran y cómo aprovechar un día de lluvia en los parques</a>.",
+  "/blog/calendario-viaje-disney/": "<strong>Si viajan entre junio y septiembre:</strong> casi todas las tardes hay tormenta. Miren <a href=\"/blog/lluvia-disney-universal-orlando/\">cómo se arma el día cuando llueve</a>.",
+  "/blog/fechas-mas-baratas-disney-2027/": "<strong>Las fechas baratas de verano vienen con lluvia:</strong> acá va <a href=\"/blog/lluvia-disney-universal-orlando/\">qué hacer cuando llueve en Disney y Universal</a>."
+ },
+ "preguntas": [
+  ["¿Cierran los juegos de Disney cuando llueve?", "Con lluvia sola, casi todos siguen funcionando. Los que están al aire libre (montañas rusas, safaris, giratorios) frenan cuando hay rayos cerca y vuelven a abrir cuando pasa la tormenta."],
+  ["¿Qué pasa con mi Lightning Lane si el juego cierra por tormenta?", "Con Multi Pass, la app les suma un Lightning Lane para usar más tarde ese día en el mismo juego o en otros de una lista. Con Single Pass, lo usan cuando reabre; si no reabre en el día, Disney suele devolver el dinero."],
+  ["¿Cuál es el mejor parque para un día de lluvia?", "En Disney, Magic Kingdom, por la cantidad de juegos y restaurantes bajo techo. En Universal, Universal Studios Florida: casi todo es interior."],
+  ["¿En qué meses llueve más en Orlando?", "De junio a septiembre, con tormentas fuertes casi todas las tardes. De noviembre a febrero es la época más seca del año."]
+ ],
+ "cierre": "Para esta guía nos apoyamos en las fuentes más confiables (los registros de lluvia del <a rel=\"noopener\" target=\"_blank\" href=\"https://www.weather.gov/mlb/monthly_normals\">Servicio Meteorológico de Estados Unidos</a>, las respuestas de <a rel=\"noopener\" target=\"_blank\" href=\"https://plandisney.disney.go.com/question/explain-happens-llmp-llsp-goes-down-either-during-return-608339\">planDisney</a> y lo que registran <a rel=\"noopener\" target=\"_blank\" href=\"https://www.disneyfoodblog.com/2026/07/06/a-complete-list-of-the-attractions-that-close-when-it-rains-in-disney-world/\">Disney Food Blog</a> y <a rel=\"noopener\" target=\"_blank\" href=\"https://touringplans.com/blog/bad-weather-and-rainy-days-at-universal-orlando\">TouringPlans</a> día de tormenta tras día de tormenta) y lo cruzamos con lo que aprendimos en más de 10 años y cientos de visitas a los parques. Qué juego cierra depende de cada tormenta: el día del parque, la app les muestra qué está abierto en ese momento."
+}
