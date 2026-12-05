@@ -159,6 +159,13 @@ button:active{ transform:scale(.98); }
 .od-lista b{ display:block; } .od-lista small{ display:block; color:var(--texto-suave, #5c5878); margin-top:2px; }
 .od-mom{ display:block; font-size:.72rem; font-weight:bold; letter-spacing:.04em; text-transform:uppercase; color:var(--violet, #5A43C4); }
 .od-ok{ color:#1d7a5f; } .od-no{ color:#a33131; } .od-ojo{ color:#8a5a00 !important; }
+.od-ajustes{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; }
+.od-chip{ min-height:44px; padding:6px 12px; border-radius:999px; border:1px solid var(--lavender, #EAE6FF); background:#fff; color:var(--tinta, #201D35); font:inherit; font-size:.86rem; cursor:pointer; }
+.od-chip[aria-pressed="true"]{ background:var(--violet, #5A43C4); border-color:var(--violet, #5A43C4); color:#fff; }
+.od-chip:focus-visible{ outline:3px solid var(--violet, #5A43C4); outline-offset:2px; }
+.od-sem{ font-size:.86rem; margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#fff; border-left:4px solid #1d7a5f; }
+.od-sem-a{ border-left-color:#c98a00; } .od-sem-r{ border-left-color:#a33131; }
+.od-sem b{ display:inline; }
 .od-sacadas, .od-nota{ font-size:.82rem; color:var(--texto-suave, #5c5878); margin:8px 0 0; }
 .lista-planes{ list-style:none; padding:0; margin:16px 0; }
 .plan-item{ display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fff; border:1px solid var(--lavender, #EAE6FF); border-radius:14px; padding:12px; margin-bottom:10px; flex-wrap:wrap; }
@@ -1568,6 +1575,10 @@ function renderTarjeta(iso){
     const n = claseNivel(Number(dia.nivel));
     badgeNivel = `<span class="nivel-badge ${n.clase}">Multitudes: ${Number(dia.nivel)} de 10 · ${n.texto}</span>`;
   }
+  else if (PARQUES_DISNEY_SEM.includes(asign.parque) && semaforoDe(iso)){
+    const sm = semaforoDe(iso);
+    badgeNivel = `<span class="nivel-badge ${{ v:"nivel-verde", a:"nivel-amarillo", r:"nivel-rojo" }[sm.color]}">${sm.ico} ${sm.nombre} en Disney</span>`;
+  }
 
   const complexPrincipal = PARKS[asign.parque] ? PARKS[asign.parque].complex : null;
   const textoSwitch = complexPrincipal === "disney" ? "Pasar a otro parque el mismo día (Park Hopper)"
@@ -1780,6 +1791,27 @@ document.getElementById("itinerario-lista").addEventListener("input", function(e
   const scrollY = window.scrollY;
   renderItinerario();
   window.scrollTo(0, scrollY);
+});
+
+// Ajustes del día en un toque (Su día en orden)
+document.getElementById("itinerario-lista").addEventListener("click", function(e){
+  const chip = e.target.closest(".od-chip");
+  if (!chip) return;
+  const iso = chip.dataset.iso, aj = chip.dataset.ajuste;
+  if (!iso || !aj || !state.asignaciones[iso]) return;
+  if (aj === "otro"){
+    const sel = document.querySelector(`select[data-iso="${iso}"][data-campo="parque"]`);
+    if (sel){ sel.scrollIntoView({ block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); sel.focus(); }
+    return;
+  }
+  const a = state.asignaciones[iso];
+  a.ajuste = a.ajuste === aj ? "" : aj;
+  guardarEstado();
+  const scrollY = window.scrollY;
+  renderItinerario();
+  window.scrollTo(0, scrollY);
+  const nuevo = document.querySelector(`.od-chip[data-iso="${iso}"][data-ajuste="${aj}"]`);
+  if (nuevo) nuevo.focus();
 });
 
 // Estrella: marcar cuál de los dos parques del hopper es el "principal" del día
@@ -2506,6 +2538,44 @@ const ALTURAS_DISNEY = {
    alturas de Disney oficiales del 24 nov). n nombre · cm altura · i intensidad · os oscura · oc muy oscura · ca con caídas
    · mj moja · t truco · mo momento sugerido (0 al abrir … 4 de noche) · ojo aviso de fechas. */
 const ATRACCIONES = {"MK": [{"n": "Haunted Mansion", "cm": null, "i": "suave", "os": true, "oc": false, "ca": false, "mj": false, "t": "a media tarde suele tener menos espera.", "mo": 3, "ojo": ""}, {"n": "TRON Lightcycle / Run", "cm": 122, "i": "fuerte", "os": true, "oc": false, "ca": true, "mj": false, "t": "durante los fuegos artificiales suele bajar la espera.", "mo": 4, "ojo": ""}, {"n": "Pirates of the Caribbean", "cm": null, "i": "suave", "os": true, "oc": false, "ca": true, "mj": false, "t": "a primera hora casi no hay fila.", "mo": 0, "ojo": "hoy está abierta, pero según TouringPlans cierra el 11 de enero de 2027 hasta fines de 2027. Es un dato de prensa: confírmenlo en la web oficial si viajan cerca de esa fecha."}, {"n": "Seven Dwarfs Mine Train", "cm": 97, "i": "media", "os": true, "oc": false, "ca": true, "mj": false, "t": "vayan apenas abre el parque: es cuando menos espera tiene.", "mo": 0, "ojo": ""}, {"n": "Space Mountain", "cm": 112, "i": "fuerte", "os": true, "oc": true, "ca": false, "mj": false, "t": "por la mañana hay menos espera. Está probando fila individual (Single Rider) solo \"a veces\": no cuenten con ella.", "mo": 0, "ojo": ""}, {"n": "Peter Pan's Flight", "cm": null, "i": "suave", "os": true, "oc": false, "ca": false, "mj": false, "t": "es de las mejores para chicos de 2 a 5 años, pero la fila es larga y lenta. Es muy buena candidata para su Multi Pass.", "mo": 1, "ojo": ""}, {"n": "Big Thunder Mountain Railroad", "cm": 97, "i": "media", "os": false, "oc": false, "ca": false, "mj": true, "t": "a primera hora la espera es mínima.", "mo": 0, "ojo": ""}, {"n": "\"it's a small world\"", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es ideal al mediodía, para descansar con aire acondicionado. Además, se puede subir sin bajar de la silla de ruedas.", "mo": 2, "ojo": ""}, {"n": "Jungle Cruise", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "por la tarde la fila afloja.", "mo": 3, "ojo": ""}, {"n": "Tomorrowland Transit Authority PeopleMover", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "súbanse de noche, con Tomorrowland iluminado. Solo hay que caminar un poco para subir.", "mo": 4, "ojo": ""}], "EP": [{"n": "Guardians of the Galaxy: Cosmic Rewind", "cm": 107, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "ya tiene fila normal, sin cola virtual. Vayan temprano.", "mo": 0, "ojo": "tiene un lanzamiento hacia atrás y giros."}, {"n": "Test Track", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "usen la fila individual (Single Rider). Es la fila individual más confiable, sobre todo entre semana por la mañana y al mediodía.", "mo": 0, "ojo": ""}, {"n": "Remy's Ratatouille Adventure", "cm": null, "i": "suave", "os": true, "oc": false, "ca": false, "mj": false, "t": "tiene Single Rider. Y como es de las más pedidas, es buena candidata para su Multi Pass.", "mo": 1, "ojo": ""}, {"n": "Soarin' Across America", "cm": 102, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "si ya conocen Soarin' Around the World, la reseñista de Wandering in Disney pone esta versión por encima.", "mo": 1, "ojo": "los elevan en el aire; si alguien le tiene miedo a las alturas, puede molestarle."}, {"n": "Frozen Ever After", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "la espera suele ser larga; las guías recomiendan usar Lightning Lane.", "mo": 1, "ojo": ""}, {"n": "Spaceship Earth", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "está anunciada una renovación, así que revisen los cierres antes de viajar.", "mo": 4, "ojo": "el tramo final es hacia atrás."}, {"n": "Living with the Land", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "combínenla con almorzar al lado, en Sunshine Seasons.", "mo": 1, "ojo": ""}, {"n": "Mission: SPACE", "cm": 102, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "si alguien en su familia se marea, que elija la misión Verde.", "mo": 1, "ojo": "puede marear; la Naranja no es para estómagos sensibles."}, {"n": "The American Adventure", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "no les hace falta Lightning Lane. Es un buen descanso entre atracciones fuertes.", "mo": 1, "ojo": ""}, {"n": "Impressions de France", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "según la reseña de Wandering in Disney, se proyecta solo de noche y casi sin espera. Confirmen el horario en la app antes de ir.", "mo": 4, "ojo": ""}], "HS": [{"n": "Star Wars: Rise of the Resistance", "cm": 102, "i": "media", "os": true, "oc": false, "ca": true, "mj": false, "t": "es la de más espera del parque, pero tiene fila individual (Single Rider), que a veces se salta los preshows.", "mo": 1, "ojo": ""}, {"n": "The Twilight Zone Tower of Terror", "cm": 102, "i": "fuerte", "os": true, "oc": false, "ca": false, "mj": false, "t": "su Lightning Lane se agota temprano (hacia las 9:00, según TouringPlans). Resérvenla apenas puedan.", "mo": 0, "ojo": ""}, {"n": "Toy Story Mania!", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "a los chiquitos les encanta, y su Lightning Lane se agota muy rápido. Resérvenla temprano.", "mo": 0, "ojo": ""}, {"n": "Slinky Dog Dash", "cm": 97, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "es la que más tiempo les ahorra con Multi Pass (unos 40 minutos) y se agota al instante. Elíjanla primera.", "mo": 1, "ojo": "no asusta y no es la más intensa."}, {"n": "Rock 'n' Roller Coaster Starring The Muppets", "cm": 122, "i": "fuerte", "os": true, "oc": false, "ca": false, "mj": false, "t": "tiene Single Rider, aunque a veces es tan lento como la fila normal.", "mo": 1, "ojo": ""}, {"n": "Mickey & Minnie's Runaway Railway", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "gusta a todas las edades, incluso a los de preescolar.", "mo": 1, "ojo": "no asusta, pero tiene movimientos inesperados."}, {"n": "Millennium Falcon: Smugglers Run", "cm": 97, "i": "media", "os": true, "oc": false, "ca": true, "mj": false, "t": "con Single Rider casi siempre toca ser ingeniero. Si alguien quiere pilotear, hagan la fila normal.", "mo": 1, "ojo": ""}, {"n": "Star Tours – The Adventures Continue", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "con Multi Pass ahorran solo unos 7 minutos, y suele tener poca espera (5 minutos hoy, 25 de noviembre, según esperas en vivo). Guarden su Multi Pass para otra.", "mo": 1, "ojo": ""}, {"n": "Alien Swirling Saucers", "cm": 81, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "su altura es baja, así que sirve para los más chicos que todavía no llegan a Slinky Dog.", "mo": 1, "ojo": ""}, {"n": "Indiana Jones Epic Stunt Spectacular!", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "miren los horarios en la app y armen el día alrededor del show.", "mo": 1, "ojo": ""}], "AK": [{"n": "Avatar Flight of Passage", "cm": 112, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "si tienen Early Entry por su hotel, empiecen aquí. Si no, vayan al final del día o paguen el Single Pass.", "mo": 1, "ojo": ""}, {"n": "Expedition Everest – Legend of the Forbidden Mountain", "cm": 112, "i": "fuerte", "os": true, "oc": false, "ca": false, "mj": false, "t": "vayan temprano, pero no como primera atracción. Ojo: ya no tiene fila individual (Single Rider) desde el 21 de septiembre de 2026.", "mo": 0, "ojo": ""}, {"n": "Kilimanjaro Safaris", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "vayan a primera hora: con el fresco, los animales están más activos. Y lleven la cámara.", "mo": 0, "ojo": "no asusta; solo tiene pequeños sacudones."}, {"n": "Na'vi River Journey", "cm": null, "i": "suave", "os": true, "oc": false, "ca": false, "mj": false, "t": "háganla por la mañana, después de Flight of Passage, o cuando la espera baje de 45 minutos.", "mo": 0, "ojo": ""}, {"n": "Festival of the Lion King", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "lleguen 20 a 30 minutos antes (45 a 60 en días llenos).", "mo": 1, "ojo": ""}, {"n": "Kali River Rapids", "cm": 97, "i": "media", "os": false, "oc": false, "ca": false, "mj": true, "t": "suele abrir más tarde que el parque, así que estén ahí cuando abre. Ideal en días de calor.", "mo": 0, "ojo": ""}, {"n": "Finding Nemo: The Big Blue… and Beyond!", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "miren los horarios en la app y acomoden el día alrededor del show.", "mo": 1, "ojo": ""}, {"n": "Zootopia: Better Zoogether!", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es fácil de meter en cualquier hueco del día.", "mo": 1, "ojo": ""}, {"n": "Bluey's Wild World", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "se llega en el Wildlife Express Train, unos 20 minutos ida y vuelta. Resérvenle un bloque del día.", "mo": 1, "ojo": ""}, {"n": "Gorilla Falls Exploration Trail", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es un sendero que recorren a su ritmo: ideal para descansar entre atracciones.", "mo": 1, "ojo": ""}], "US": [{"n": "Harry Potter and the Escape from Gringotts", "cm": 107, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "es de las filas más largas del mediodía. Vayan a primera hora o antes de las 11. El Single Rider suele estar abierto, pero se saltan la previa temática.", "mo": 0, "ojo": ""}, {"n": "Revenge of the Mummy", "cm": 122, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "tiene fila larga. Háganla justo después de Gringotts.", "mo": 1, "ojo": ""}, {"n": "MEN IN BLACK Alien Attack", "cm": 107, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "el Single Rider suele avanzar rápido.", "mo": 1, "ojo": ""}, {"n": "E.T. Adventure", "cm": 86, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "tranquila y con historia. Sirve para todas las edades, del abuelo al más chiquito que ya llega a la altura.", "mo": 1, "ojo": ""}, {"n": "Hogwarts Express – King's Cross Station", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "necesitan entrada **Park-to-Park** (Universal Studios + Islands of Adventure). Con entrada de un solo parque no suben.", "mo": 1, "ojo": ""}, {"n": "The Simpsons Ride", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "no es montaña rusa y no usa lentes 3D. Si en su familia alguien se marea con los simuladores, que espere afuera.", "mo": 1, "ojo": ""}, {"n": "Race Through New York Starring Jimmy Fallon", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "a veces hay fila virtual en la app, pero no siempre. Revísenla al llegar al parque.", "mo": 1, "ojo": ""}, {"n": "Despicable Me Minion Mayhem", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "tiene la espera más larga del mediodía. Háganla apenas abre el parque.", "mo": 0, "ojo": ""}, {"n": "TRANSFORMERS: The Ride-3D", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "si alguien de su grupo va solo, el Single Rider es una buena opción.", "mo": 1, "ojo": ""}, {"n": "Trolls Trollercoaster", "cm": 91, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es una buena \"primera montaña rusa\" para chicos de 3 a 6 años.", "mo": 1, "ojo": ""}], "IOA": [{"n": "Jurassic World VelociCoaster", "cm": 130, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "tiene dos lanzamientos y un \"top hat\" de 155 pies. Es solo para fanáticos de las montañas rusas fuertes.", "mo": 1, "ojo": ""}, {"n": "Hagrid's Magical Creatures Motorbike Adventure", "cm": 122, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "no acepta Express, ni siquiera el Express Unlimited del hotel. Vayan apenas abre el parque o usen el Single Rider. La moto y el sidecar se viven distinto.", "mo": 0, "ojo": ""}, {"n": "Harry Potter and the Forbidden Journey", "cm": 122, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "mezcla escenografía real con pantallas. **Cerrada del 8 al 19 de febrero de 2027.**", "mo": 1, "ojo": ""}, {"n": "The Amazing Adventures of Spider-Man", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "película 3D con efectos de movimiento. Buena para toda la familia desde los 102 cm.", "mo": 1, "ojo": ""}, {"n": "The Incredible Hulk Coaster", "cm": 137, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "se recomienda subirla de noche.", "mo": 4, "ojo": ""}, {"n": "Skull Island: Reign of Kong", "cm": 91, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "el Kong animatrónico mide tres pisos. Puede asustar a los más chicos aunque tengan la altura.", "mo": 1, "ojo": ""}, {"n": "Jurassic Park River Adventure", "cm": 107, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "adelante se mojan más. **Cerrada hasta el ~16 de diciembre de 2026.**", "mo": 1, "ojo": ""}, {"n": "Popeye & Bluto's Bilge-Rat Barges", "cm": 107, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "lleven ropa de cambio o poncho. **Cerrada del 4 de enero al 2 de febrero de 2027.**", "mo": 1, "ojo": ""}, {"n": "Flight of the Hippogriff", "cm": 91, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es mejor después del atardecer, durante los shows nocturnos del castillo.", "mo": 3, "ojo": ""}, {"n": "Pteranodon Flyers", "cm": 91, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es para chicos: un adulto solo no puede subir. Como no acepta Express, vayan temprano.", "mo": 0, "ojo": ""}], "EU": [{"n": "Monsters Unchained: The Frankenstein Experiment", "cm": 122, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "fue la n.º 1 del ranking de Orlando Informer. **Cerrada del 11 al 15 de diciembre de 2026.**", "mo": 1, "ojo": ""}, {"n": "Harry Potter and the Battle at the Ministry", "cm": 102, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "calculen tiempo extra para la fila temática. Seguro van a querer repetirla para ver lo que se perdieron.", "mo": 1, "ojo": ""}, {"n": "Hiccup's Wing Gliders", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "busquen los guiños y los datos de dragones en la fila.", "mo": 1, "ojo": ""}, {"n": "Mario Kart: Bowser's Challenge", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "el sistema tarda un poco en entenderse. No se frustren en la primera vuelta.", "mo": 1, "ojo": ""}, {"n": "Stardust Racers", "cm": 122, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "es muy intensa, pero Orlando Informer recomienda probarla al menos una vez.", "mo": 1, "ojo": ""}, {"n": "Curse of the Werewolf", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "es corta, pero cada vuelta es distinta. Vale la pena repetirla.", "mo": 1, "ojo": ""}, {"n": "Dragon Racer's Rally", "cm": 122, "i": "fuerte", "os": false, "oc": false, "ca": false, "mj": false, "t": "es la única atracción de Epic sin Express. Ténganlo en cuenta al armar su día.", "mo": 1, "ojo": ""}, {"n": "Mine-Cart Madness", "cm": 102, "i": "media", "os": false, "oc": false, "ca": false, "mj": false, "t": "es más brusca de lo que hace pensar su altura mínima.", "mo": 1, "ojo": ""}, {"n": "Yoshi's Adventure", "cm": 86, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "busquen los huevos que brillan durante el recorrido.", "mo": 1, "ojo": ""}, {"n": "Constellation Carousel", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "es mejor de noche, con el parque iluminado.", "mo": 4, "ojo": ""}, {"n": "Fyre Drill", "cm": null, "i": "suave", "os": false, "oc": false, "ca": false, "mj": false, "t": "ideal para refrescarse en días de calor; lleven ropa de cambio. **Cerrada del 25 de enero al 4 de febrero de 2027.**", "mo": 2, "ojo": ""}]};
+/* Semáforo de multitudes de Disney por semana (Ana, v1 del 27 nov 2026; es la tabla de la nota
+   /blog/cuando-hay-menos-gente-disney/). desde, hasta (inclusive), color v/a/r, qué pasa. */
+const SEMAFORO_SEMANAS = [
+  ["2026-11-29","2026-12-06","v","la calma después de Acción de Gracias"],
+  ["2026-12-07","2026-12-17","v","buena semana, aunque empieza a subir"],
+  ["2026-12-18","2026-12-25","r","Navidad"],
+  ["2026-12-26","2027-01-05","r","lo más lleno del año"],
+  ["2027-01-06","2027-01-10","a","fin de semana de la maratón de Disney"],
+  ["2027-01-11","2027-01-14","v","de las mejores semanas para ir"],
+  ["2027-01-15","2027-01-18","r","fin de semana largo de Martin Luther King"],
+  ["2027-01-19","2027-01-31","a","llegan los grupos de viaje de Sudamérica"],
+  ["2027-02-01","2027-02-05","a","parecido a fines de enero"],
+  ["2027-02-06","2027-02-11","a","Mardi Gras"],
+  ["2027-02-12","2027-02-21","r","Presidents' Day"],
+  ["2027-02-22","2027-02-28","v","semana tranquila"],
+  ["2027-03-01","2027-03-05","v","la mejor ventana antes de la primavera"],
+  ["2027-03-06","2027-03-11","a","arrancan las vacaciones de primavera de Estados Unidos"],
+  ["2027-03-12","2027-03-27","r","vacaciones de primavera"],
+  ["2027-03-28","2027-04-05","r","Pascua"]
+];
+const SEMAFORO_TXT = {
+  v: { ico:"🟢", nombre:"Semana tranquila", consejo:"Pueden ir a su ritmo. Igual, lo más pedido rinde más a primera hora." },
+  a: { ico:"🟡", nombre:"Semana media", consejo:"Lleguen antes de que abra el parque y hagan las dos más pedidas primero." },
+  r: { ico:"🔴", nombre:"Semana llena", consejo:"Lleguen 30 a 45 minutos antes de que abra, hagan lo más pedido al abrir y guarden energía: dejamos un juego menos para que el día no se haga cuesta arriba." }
+};
+function semaforoDe(iso){
+  if (!iso || iso < SEMAFORO_SEMANAS[0][0]) return null;
+  const f = SEMAFORO_SEMANAS.find(w => iso >= w[0] && iso <= w[1]);
+  return f ? Object.assign({ color:f[2], que:f[3] }, SEMAFORO_TXT[f[2]]) : null;
+}
+const PARQUES_DISNEY_SEM = ["MK","EP","HS","AK"];
+/* Ajustes en un toque para cada día (Emi): se guardan en state.asignaciones[iso].ajuste */
+const AJUSTES_DIA = [
+  ["subir",  "🎢 Quieren subir igual"],
+  ["tranqui","😌 Más tranquilos"],
+  ["lluvia", "🌧️ Llueve"],
+  ["otro",   "🔄 Otro parque"]
+];
 const MOMENTOS = ["🌅 Al abrir", "☀️ Durante la mañana", "🍽️ Mediodía", "🌤️ Por la tarde", "🌙 De noche"];
 const MESES_ES = {enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,octubre:10,noviembre:11,diciembre:12};
 function cierraAntesDe(ojo, iso){
@@ -2513,23 +2583,34 @@ function cierraAntesDe(ojo, iso){
   const f = `${m[3]}-${String(MESES_ES[m[2]]).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
   return iso >= f;
 }
-function ordenDelDia(cod, iso){
+function ordenDelDia(cod, iso, ajuste){
   const lista = ATRACCIONES[cod]; if (!lista) return null;
   const p = perfil() || {};
   const alt = p.altura || null, miedos = p.miedos || [], gustos = p.gustos || [], grupo = p.grupo || [];
   const sacadas = [], elegidas = [];
+  const subirIgual = ajuste === "subir", masTranqui = ajuste === "tranqui", llueve = ajuste === "lluvia";
   lista.forEach((a, rank) => {
     if (cierraAntesDe(a.ojo, iso)){ sacadas.push([a.n, "cerrada en su fecha, según la prensa"]); return; }
-    if (miedos.includes("oscuridad") && a.oc){ sacadas.push([a.n, "oscuridad"]); return; }
-    if (miedos.includes("caidas") && (a.i === "fuerte" || a.ca)){ sacadas.push([a.n, "caídas"]); return; }
-    if (gustos.includes("tranqui") && !gustos.includes("fuertes") && a.i === "fuerte"){ sacadas.push([a.n, "más tranquilo"]); return; }
+    if (llueve && a.mj){ sacadas.push([a.n, "moja, y con lluvia no suma"]); return; }
+    if (masTranqui && a.i === "fuerte"){ sacadas.push([a.n, "más tranquilos"]); return; }
+    if (!subirIgual){
+      if (miedos.includes("oscuridad") && a.oc){ sacadas.push([a.n, "oscuridad"]); return; }
+      if (miedos.includes("caidas") && (a.i === "fuerte" || a.ca)){ sacadas.push([a.n, "caídas"]); return; }
+      if (gustos.includes("tranqui") && !gustos.includes("fuertes") && a.i === "fuerte"){ sacadas.push([a.n, "más tranquilo"]); return; }
+    }
     elegidas.push(Object.assign({ rank }, a));
   });
-  const dia = elegidas.slice(0, 6).sort((x, y) => x.mo - y.mo || x.rank - y.rank);
-  return { dia, sacadas, alt, grupo };
+  const sem = PARQUES_DISNEY_SEM.includes(cod) ? semaforoDe(iso) : null;
+  const cupo = sem && sem.color === "r" ? 5 : 6;
+  // Con lluvia, primero lo que es bajo techo (las oscuras), después el resto.
+  const orden = llueve ? elegidas.slice().sort((x, y) => (y.os ? 1 : 0) - (x.os ? 1 : 0) || x.rank - y.rank) : elegidas;
+  const dia = orden.slice(0, cupo).sort((x, y) => x.mo - y.mo || x.rank - y.rank);
+  return { dia, sacadas, alt, grupo, sem };
 }
 function renderOrdenDia(cod, iso){
-  const r = ordenDelDia(cod, iso); if (!r || !r.dia.length) return "";
+  const asign = (state && state.asignaciones && state.asignaciones[iso]) || {};
+  const ajuste = asign.ajuste || "";
+  const r = ordenDelDia(cod, iso, ajuste); if (!r || !r.dia.length) return "";
   const esU = PARQUES_UNIVERSAL_ALTURA.includes(cod);
   let ultimo = -1, pausa = false;
   const items = r.dia.map((a, k) => {
@@ -2544,10 +2625,16 @@ function renderOrdenDia(cod, iso){
     const extras = [a.mj ? "💧 Puede mojar" : "", a.os && !a.oc ? "🌑 Tramos oscuros" : "", a.oc ? "🌑 Muy oscura" : "", a.ca ? "🎢 Tiene caídas" : ""].filter(Boolean).join(" · ");
     return pre + `<li>${mom}<b>${k + 1}. ${escaparHTML(a.n)}</b>${alto}${extras ? `<small>${extras}</small>` : ""}${a.t ? `<small>${escaparHTML((a.t.charAt(0).toUpperCase() + a.t.slice(1)).replace(/\*\*/g, ""))}</small>` : ""}${a.ojo ? `<small class="od-ojo">⚠️ ${escaparHTML(a.ojo)}</small>` : ""}</li>`;
   }).join("");
-  const sac = r.sacadas.length ? `<p class="od-sacadas">Sacamos ${r.sacadas.map(s => `${escaparHTML(s[0])} (${s[1]})`).join(", ")} por lo que marcaron en <a href="#familia">Su familia</a>.</p>` : "";
+  const motivo = ajuste === "subir" ? "" : ` por lo que marcaron en <a href="#familia">Su familia</a>`;
+  const sac = r.sacadas.length ? `<p class="od-sacadas">Sacamos ${r.sacadas.map(s => `${escaparHTML(s[0])} (${s[1]})`).join(", ")}${ajuste ? "" : motivo}.</p>` : "";
   const sinPerfil = perfil() ? "" : `<p class="od-sacadas">Cuéntennos <a href="#familia">quiénes van y la altura del más bajito</a> y el orden se arma para ustedes.</p>`;
-  return `<details class="orden-dia" open><summary>✨ Su día en orden</summary><ol class="od-lista">${items}</ol>${sac}${sinPerfil}
-    <p class="od-nota">Lo más pedido va apenas abre el parque, que es cuando menos espera hay. 🚦 Cuando nuestro calendario de multitudes tenga datos de su fecha, este orden se ajusta solo.</p></details>`;
+  const chips = `<div class="od-ajustes" role="group" aria-label="Cambiar el día en un toque">${AJUSTES_DIA.map(([k, t]) =>
+    `<button type="button" class="od-chip" data-iso="${iso}" data-ajuste="${k}" aria-pressed="${ajuste === k ? "true" : "false"}">${t}</button>`).join("")}</div>`;
+  const semLinea = r.sem ? `<p class="od-sem od-sem-${r.sem.color}"><b>${r.sem.ico} ${r.sem.nombre} en Disney</b> (${escaparHTML(r.sem.que)}). ${r.sem.consejo} <a href="/blog/cuando-hay-menos-gente-disney/">Ver el semáforo</a></p>` : "";
+  const lluviaLinea = ajuste === "lluvia" ? `<p class="od-nota">🌧️ Con lluvia casi todo sigue funcionando; lo que cierra es lo de afuera cuando hay rayos. Pusimos primero lo que está bajo techo. <a href="/blog/lluvia-disney-universal-orlando/">Qué hacer cuando llueve</a></p>` : "";
+  const subirLinea = ajuste === "subir" && r.alt ? `<p class="od-nota">👨‍👧 Si el más bajito no llega a alguna, uno sube y el otro espera con él; después cambian sin volver a hacer la fila. <a href="/blog/cambio-de-padres-rider-switch/">Cómo funciona el cambio de padres</a></p>` : "";
+  return `<details class="orden-dia" open><summary>✨ Su día en orden</summary>${chips}${semLinea}${lluviaLinea}<ol class="od-lista">${items}</ol>${sac}${subirLinea}${sinPerfil}
+    <p class="od-nota">Lo más pedido va apenas abre el parque, que es cuando menos espera hay.${r.sem ? " El orden ya tiene en cuenta cómo viene su semana." : ""}</p></details>`;
 }
 const NOMBRE_PARQUE_CORTO = { MK:"Magic Kingdom", EP:"EPCOT", HS:"Hollywood Studios", AK:"Animal Kingdom" };
 const enCm = pulg => Math.round(pulg * 2.54);
