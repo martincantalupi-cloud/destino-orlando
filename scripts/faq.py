@@ -66,6 +66,12 @@ FAQS = {
   ("¿El Express incluido sirve en Volcano Bay?", "No. Solo vale en Universal Studios Florida y en Islands of Adventure, hasta el cierre de los parques del día que se van."),
   ("¿El Express funciona en el horario anticipado?", "No siempre. En Early Park Admission, que deja entrar hasta 1 hora antes, cuenten con hacer las primeras atracciones en la fila común."),
  ]),
+ "mejores-atracciones-islands-of-adventure": ('<h2 id="armen-su-plan-gratis">', [
+  ("¿Qué está cerrado en Islands of Adventure en enero de 2027?", "Jurassic Park River Adventure, hasta el 26 de enero (reabre el 27); Dudley Do-Right's Ripsaw Falls, del 4 al 8 de enero, y Popeye & Bluto's Bilge-Rat Barges, del 9 de enero al 2 de febrero. Después, Forbidden Journey cierra del 8 al 19 de febrero."),
+  ("¿El Express del hotel sirve en Hagrid's?", "No. Hagrid's Magical Creatures Motorbike Adventure no acepta Express, ni siquiera el Express Unlimited de los hoteles. Vayan apenas abre el parque o usen el Single Rider."),
+  ("¿Qué altura piden VelociCoaster y Hagrid's?", "VelociCoaster pide 130 cm (51\") y Hagrid's, 122 cm (48\"). Entre la altura mínima y 122 cm, el chico sube con un acompañante de 14 años o más."),
+  ("¿Qué pueden hacer los más chicos en Islands of Adventure?", "Seuss Landing es su lugar: One Fish, Two Fish y el Caro-Seuss-el son para cualquier altura, y The Cat in the Hat pide 91 cm. Con 91 cm ya se suman Flight of the Hippogriff y Pteranodon Flyers."),
+ ]),
 }
 def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
