@@ -13,6 +13,7 @@ PROHIBIDO = {
  "'la respuesta corta' / 'en resumen' / 'en conclusión'": r"[Ll]a respuesta corta|[Ee]n resumen,|[Ee]n conclusión",
  "jerga de sistema (porcentaje exacto, garantía, estimación)": r"no es un porcentaje|no una garantía|es una estimación",
  "nombre de ranking ajeno con fecha": r"ranking de \w+ \(",
+ "dudas de redacción a la vista (fuente no oficial, otra nota de prensa, ~fecha)": r"fuente no oficial|otra nota de prensa|~ ?\d",
 }
 fallas = 0
 for f in sorted(glob.glob("**/index.html", recursive=True)):
