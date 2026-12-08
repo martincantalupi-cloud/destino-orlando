@@ -1,0 +1,7 @@
+{
+  "name": "registrador-esperas",
+  "private": true,
+  "description": "Guarda cada 15 minutos las esperas de Disney World y Universal Orlando (Queue-Times.com) en D1.",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev --test-scheduled" },
+  "devDependencies": { "wrangler": "^4.45.0" }
+}
