@@ -78,6 +78,12 @@ FAQS = {
   ("¿Qué altura piden VelociCoaster y Hagrid's?", "VelociCoaster pide 130 cm (51\") y Hagrid's, 122 cm (48\"). Entre la altura mínima y 122 cm, el chico sube con un acompañante de 14 años o más."),
   ("¿Qué pueden hacer los más chicos en Islands of Adventure?", "Seuss Landing es su lugar: One Fish, Two Fish y el Caro-Seuss-el son para cualquier altura, y The Cat in the Hat pide 91 cm. Con 91 cm ya se suman Flight of the Hippogriff y Pteranodon Flyers."),
  ]),
+ "mejores-atracciones-epcot": ('<h2 id="armen-su-plan-gratis">', [
+  ("¿Cuáles son las atracciones imperdibles de EPCOT?", "Guardians of the Galaxy: Cosmic Rewind, Test Track, Remy's Ratatouille Adventure, Soarin' Across America y Frozen Ever After. Con chicos chiquitos, Frozen, Remy y Living with the Land son para cualquier altura."),
+  ("¿Qué atracciones de EPCOT no entran en el Multi Pass?", "Guardians of the Galaxy: Cosmic Rewind. Va con Single Pass, que se paga aparte, o con la fila común, que ya no usa cola virtual. Y del Grupo 1 (Test Track, Remy y Frozen) se elige una sola."),
+  ("¿Hay algo cerrado en EPCOT?", "Las atracciones del top 10 están funcionando. Spaceship Earth y Journey into Imagination van a renovarse, todavía sin fecha de cierre, y el restaurante Rose & Crown cierra desde el 11 de enero de 2027."),
+  ("¿Qué hay en EPCOT en Navidad?", "Hasta el 30 de diciembre de 2026, el Festival of the Holidays con comidas navideñas de distintos países y el Candlelight Processional, con funciones a las 4:45, 6:30 y 8:00 p. m. en el America Gardens Theatre."),
+ ]),
 }
 def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
