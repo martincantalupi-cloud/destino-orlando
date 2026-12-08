@@ -1,0 +1,11 @@
+{
+  // Registrador de esperas de Había una vez Orlando (Ana + Tomás).
+  // Se publica solo con Workers Builds (raíz: registrador/). La base D1 "esperas" la crea Wrangler en el primer deploy.
+  "name": "registrador-esperas",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-30",
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "esperas" }],
+  "vars": { "QT_BASE": "https://queue-times.com" },
+  "observability": { "enabled": true }
+}
