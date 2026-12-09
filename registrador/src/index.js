@@ -58,7 +58,8 @@ export async function registrar(env, ahora = new Date()) {
   await esquema(env.DB);
   const ts = ahora.toISOString().slice(0, 16) + "Z";
   const errores = []; let filas = 0, ok = 0;
-  const ids = await idsParques(env);
+  let ids = {};
+  try { ids = await idsParques(env); } catch (e) { errores.push(`parks.json: ${e.message}`.slice(0, 200)); }   // queda anotado en corridas
   for (const [cod, p] of Object.entries(ids)) {
     try {
       const rides = atracciones(await getJSON(`${env.QT_BASE}/parks/${p.qt_id}/queue_times.json`));
@@ -70,7 +71,7 @@ export async function registrar(env, ahora = new Date()) {
       filas += rides.length; ok++;
     } catch (e) { errores.push(`${cod}: ${e.message}`.slice(0, 200)); }
   }
-  for (const c of Object.keys(PARQUES)) if (!ids[c]) errores.push(`${c}: no está en parks.json`);
+  if (Object.keys(ids).length) for (const c of Object.keys(PARQUES)) if (!ids[c]) errores.push(`${c}: no está en parks.json`);
   await env.DB.prepare("INSERT OR REPLACE INTO corridas (ts, filas, parques_ok, errores) VALUES (?, ?, ?, ?)")
     .bind(ts, filas, ok, errores.join(" | ") || null).run();
   return { ts, filas, parques_ok: ok, errores };
