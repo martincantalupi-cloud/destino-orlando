@@ -35,6 +35,7 @@ CSS_BLOG = """<style>/* ancho-escritorio */
 .lat-indice li{margin:0 0 6px}
 .lat-mail{background:var(--indigo,#27205F);color:var(--cream,#FFF8EA);border:0}
 .lat-mail h2{color:var(--cream,#FFF8EA)}
+.lat-mail a{color:var(--mint,#85E8D7)}
 .lat-mail form{display:grid;gap:8px}
 .lat-mail input{min-height:44px;padding:8px 14px;border:0;border-radius:999px;font:16px Arial,Helvetica,sans-serif}
 .lat-mail button{min-height:44px;border:0;border-radius:999px;background:var(--mint,#85E8D7);color:var(--indigo,#27205F);font:700 15px Arial,Helvetica,sans-serif;cursor:pointer}
