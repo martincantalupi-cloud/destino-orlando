@@ -84,6 +84,12 @@ FAQS = {
   ("¿Hay algo cerrado en EPCOT?", "Las atracciones del top 10 están funcionando. Spaceship Earth y Journey into Imagination van a renovarse, todavía sin fecha de cierre, y el restaurante Rose & Crown cierra desde el 11 de enero de 2027."),
   ("¿Qué hay en EPCOT en Navidad?", "Hasta el 30 de diciembre de 2026, el Festival of the Holidays con comidas navideñas de distintos países y el Candlelight Processional, con funciones a las 4:45, 6:30 y 8:00 p. m. en el America Gardens Theatre."),
  ]),
+ "mejores-atracciones-hollywood-studios": ('<h2 id="armen-su-plan-gratis">', [
+  ("¿Cuáles son las atracciones imperdibles de Hollywood Studios?", "Star Wars: Rise of the Resistance, Tower of Terror, Slinky Dog Dash, Toy Story Mania! y Mickey & Minnie's Runaway Railway. Con chicos chiquitos, Toy Story Mania! y Mickey & Minnie son para cualquier altura."),
+  ("¿Qué atracciones de Hollywood Studios no entran en el Multi Pass?", "Star Wars: Rise of the Resistance. Va con Single Pass, que se paga aparte, o con la fila común. Y del Grupo 1 (Slinky Dog Dash, Mickey & Minnie, Rock 'n' Roller y Smugglers Run) se elige una sola."),
+  ("¿Qué hay en Hollywood Studios en Navidad?", "Hasta el 6 de enero de 2027, Sunset Seasons Greetings con luces y proyecciones en la torre de Tower of Terror, el final navideño del show de Frozen y Toy Story Land decorada, todo con la entrada común. Jollywood Nights es una fiesta aparte, con entrada propia."),
+  ("¿Qué días cierra temprano Hollywood Studios en diciembre?", "Las noches de Jollywood Nights: el 12, 14, 19, 21 y 23 de diciembre, y el 3 y 5 de enero de 2027. Esos días cierra hacia las 7 de la tarde para la entrada común."),
+ ]),
 }
 def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
