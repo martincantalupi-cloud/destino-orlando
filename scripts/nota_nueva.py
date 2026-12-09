@@ -61,7 +61,7 @@ mig = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListEle
 lds = [art, mig] + ([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}] if qs else [])
 s = s.replace("</head>", "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in lds) + "</head>", 1)
 ini = s.index('<div class="cuerpo">') + len('<div class="cuerpo">'); fin = s.index('<aside class="lateral"')
-s = s[:ini] + hero + cuerpo + '<div class="cta"><p>Muy pronto, su plan día por día, gratis y en español. <a href="/#empezar">Anótense y les avisamos ✨</a></p><a class="btn" href="/#empezar">Empezar mi plan ✨</a></div>' + "</div>" + s[fin:]
+s = s[:ini] + hero + cuerpo + '<div class="cta"><p>Su plan día por día, gratis y en español: lo arman en un minuto.</p><a class="btn" href="/#empezar">Empezar mi plan ✨</a></div>' + "</div>" + s[fin:]
 ind = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for i, t in h2s)
 s = re.sub(r'(<nav class="lat-caja lat-indice"[^>]*><h2>En esta guía</h2><ol>).*?(</ol>)', lambda m: m.group(1) + ind + m.group(2), s, count=1, flags=re.S)
 idx = open("blog/index.html", encoding="utf-8").read()
