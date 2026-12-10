@@ -26,6 +26,7 @@ REGLAS = [
  (r"mochila", "que-llevar-mochila-disney-universal"),
  (r"cuánto se camina|kilómetros caminando", "cuanto-se-camina-disney"),
  (r"días? de lluvia|si llueve|cuando llueve", "lluvia-disney-universal-orlando"),
+ (r"cuánto (?:dinero|plata) llevar|gasto por día", "cuanto-dinero-llevar-por-dia-disney"),
 ]
 MAX = 5
 BLOQUE = re.compile(r"(<p>.*?</p>|<li>.*?</li>)", re.S)
