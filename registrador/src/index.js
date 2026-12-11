@@ -7,6 +7,8 @@ const PARQUES = {           // código nuestro → nombre en Queue-Times (se bus
   MK: "Magic Kingdom", EP: "Epcot", HS: "Hollywood Studios", AK: "Animal Kingdom",
   US: "Universal Studios", IOA: "Islands Of Adventure", EU: "Epic Universe",
 };
+import { ESQUEMA_CUENTAS, rutasCuentas, limpiarCuentas } from "./cuentas.js";
+
 const UA = "HabiaUnaVezOrlando-registrador/1.0 (+https://habiaunavezorlando.com)";
 const ORIGENES = ["https://habiaunavezorlando.com", "https://www.habiaunavezorlando.com"];
 
@@ -18,7 +20,7 @@ const ESQUEMA = [
   `CREATE TABLE IF NOT EXISTS ids_parques (codigo TEXT PRIMARY KEY, qt_id INTEGER, nombre TEXT, zona TEXT)`,
 ];
 
-async function esquema(db) { await db.batch(ESQUEMA.map(q => db.prepare(q))); }
+async function esquema(db) { await db.batch([...ESQUEMA, ...ESQUEMA_CUENTAS].map(q => db.prepare(q))); }
 
 async function getJSON(url) {
   const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, cf: { cacheTtl: 60 } });
@@ -111,13 +113,15 @@ export default {
     ctx.waitUntil((async () => {
       try {
         console.log("registrar", JSON.stringify(await registrar(env, ahora)));
-        if (ahora.getUTCHours() === 9 && ahora.getUTCMinutes() < 15) console.log("resumir", JSON.stringify(await resumir(env, ahora))); // 4 o 5 a. m. en Orlando
+        if (ahora.getUTCHours() === 9 && ahora.getUTCMinutes() < 15) { console.log("resumir", JSON.stringify(await resumir(env, ahora))); await esquema(env.DB); await limpiarCuentas(env); } // 4 o 5 a. m. en Orlando
       } catch (e) { console.error("falló la corrida:", e.stack || e.message); throw e; }
     })());
   },
   async fetch(req, env) {
     const url = new URL(req.url);
     await esquema(env.DB);
+    const cuentas = await rutasCuentas(req, env, url);   // /cuentas/*: cuentas opcionales por mail (cuentas.js)
+    if (cuentas) return cuentas;
     if (url.pathname === "/estado") {
       const { results } = await env.DB.prepare("SELECT ts, filas, parques_ok, errores FROM corridas ORDER BY ts DESC LIMIT 12").all();
       const total = await env.DB.prepare("SELECT COUNT(*) AS n, MIN(ts) AS desde FROM esperas").first();

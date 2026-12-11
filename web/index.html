@@ -976,7 +976,24 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
       <p class="intro">Cada plan queda guardado con su nombre en este navegador. Entren al que quieran o armen uno nuevo.</p>
       <div id="misplanes-lista" aria-live="polite"></div>
       <button type="button" class="btn" id="btn-nuevo-plan">✨ Armar un plan nuevo</button>
-      <p class="ayuda-campo" style="margin-top:14px">Muy pronto: guardar sus planes con su mail para abrirlos desde cualquier celular o computadora.</p>
+      <section id="cuenta-caja" class="cuenta-caja oculto" aria-labelledby="cuenta-titulo">
+        <h2 id="cuenta-titulo">Sus planes en cualquier celular ✨</h2>
+        <div id="cuenta-fuera">
+          <p>Guárdenlos con su mail y ábranlos desde el celular de los dos, la computadora o la tablet de los chicos. Sin contraseña: les llega un enlace y listo.</p>
+          <form id="form-micuenta" novalidate>
+            <label for="cuenta-mail" class="sr">Su mail</label>
+            <input id="cuenta-mail" type="email" autocomplete="email" placeholder="su@mail.com" required>
+            <button class="btn" type="submit">Mandarme el enlace</button>
+          </form>
+          <p class="ayuda-campo">Guardamos solo su mail y sus planes. <a href="/privacidad/">Qué guardamos y cómo borrarlo</a>.</p>
+        </div>
+        <div id="cuenta-dentro" class="oculto">
+          <p>Sus planes se guardan solos en la cuenta de <strong id="cuenta-email"></strong>. Entren con ese mail en otro celular y los van a ver ahí.</p>
+          <p class="cuenta-acciones"><button type="button" class="boton" id="btn-cuenta-salir">Salir en este navegador</button>
+          <button type="button" class="boton" id="btn-cuenta-borrar">Borrar mi cuenta</button></p>
+        </div>
+        <p id="cuenta-estado" class="cuenta-estado" role="status" aria-live="polite"></p>
+      </section>
     </main>
     <footer>Planificador independiente. Sin afiliación con Disney ni Universal.</footer>
   </div>
@@ -2290,13 +2307,14 @@ document.getElementById("misplanes-lista").addEventListener("click", (e) => {
   if (b.dataset.renombrar){
     const p = i.planes.find(x => x.id === b.dataset.renombrar); if (!p) return;
     const n = prompt("Nuevo nombre del plan:", p.nombre);
-    if (n && n.trim()){ p.nombre = n.trim().slice(0, 60); escribirIndice(i); renderMisPlanes(); renderSubtitulo(); }
+    if (n && n.trim()){ p.nombre = n.trim().slice(0, 60); escribirIndice(i); renderMisPlanes(); renderSubtitulo(); if (window.cuentaProgramarSync) cuentaProgramarSync(); }
     return;
   }
   if (b.dataset.borrar){
     const p = i.planes.find(x => x.id === b.dataset.borrar); if (!p) return;
     if (!confirm(`¿Borrar "${p.nombre}"? No se puede deshacer.`)) return;
     storage.removeItem("habiaUnaVezPlan:" + p.id);
+    if (window.cuentaBorrarPlan) cuentaBorrarPlan(p.id);
     i.planes = i.planes.filter(x => x.id !== p.id);
     if (i.activo === p.id) i.activo = null;
     escribirIndice(i);
@@ -3447,5 +3465,82 @@ function conectarFormMail(idForm, idMail, idEstado){
 conectarFormMail("form-news", "news-mail", "news-estado");
 conectarFormMail("form-proximo", "proximo-mail", "proximo-estado");
 </script>
+<script>
+/* Cuentas opcionales por mail (Tomás + Emi). Sin contraseña: enlace por mail (Brevo) y una sesión en este navegador.
+   La caja aparece solo si el registrador dice que las cuentas están listas (/cuentas/estado). Se sube cada plan sin
+   los datos de multitudes (se vuelven a armar desde el código al abrirlo). */
+(function(){
+  const API = "https://registrador-esperas.mesatruco.workers.dev/cuentas";
+  const CLAVE_SESION = "habiaUnaVezSesion";
+  const caja = document.getElementById("cuenta-caja"); if (!caja) return;
+  const est = document.getElementById("cuenta-estado");
+  const leerSesion = () => { try { return JSON.parse(storage.getItem(CLAVE_SESION) || "null"); } catch(e){ return null; } };
+  const pedir = (ruta, op = {}) => {
+    const s = leerSesion(), h = { "content-type":"application/json" };
+    if (s && s.sesion) h.authorization = "Bearer " + s.sesion;
+    return fetch(API + ruta, Object.assign({ headers:h }, op)).then(async r => {
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401){ storage.removeItem(CLAVE_SESION); pintar(); }
+      if (!r.ok) throw new Error(d.error || "No pudimos conectarnos. Prueben de nuevo en un rato.");
+      return d;
+    });
+  };
+  function planesLocales(){
+    return leerIndice().planes.map(p => {
+      let datos = null; try { datos = JSON.parse(storage.getItem("habiaUnaVezPlan:" + p.id) || "null"); } catch(e){}
+      if (datos){ datos = Object.assign({}, datos); delete datos.crowdData; delete datos.crowdDataVersion; }
+      return { id:p.id, nombre:p.nombre, actualizado:p.actualizado || new Date().toISOString(), datos };
+    }).filter(p => p.datos);
+  }
+  let espera = null;
+  window.cuentaProgramarSync = function(){
+    if (!leerSesion()) return;
+    clearTimeout(espera);
+    espera = setTimeout(() => pedir("/planes", { method:"PUT", body:JSON.stringify({ planes:planesLocales() }) }).catch(() => {}), 1500);
+  };
+  window.cuentaBorrarPlan = function(id){ if (leerSesion()) pedir("/planes/" + encodeURIComponent(id), { method:"DELETE" }).catch(() => {}); };
+  const guardarOriginal = guardarEstado;
+  guardarEstado = function(){ const r = guardarOriginal.apply(this, arguments); window.cuentaProgramarSync(); return r; };
+  function pintar(){
+    const s = leerSesion();
+    document.getElementById("cuenta-fuera").classList.toggle("oculto", !!s);
+    document.getElementById("cuenta-dentro").classList.toggle("oculto", !s);
+    if (s) document.getElementById("cuenta-email").textContent = s.email;
+  }
+  document.getElementById("form-micuenta").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = document.getElementById("cuenta-mail"), v = m.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ est.textContent = "Revisen el mail: parece que le falta algo."; m.focus(); return; }
+    const b = e.target.querySelector("button"); b.disabled = true; est.textContent = "Mandando…";
+    try { await pedir("/enlace", { method:"POST", body:JSON.stringify({ email:v }) }); est.textContent = "¡Listo! Abran el mail que les mandamos y toquen «Entrar a mis planes». Si no llega en un par de minutos, miren en spam."; e.target.reset(); }
+    catch(err){ est.textContent = err.message; }
+    b.disabled = false;
+  });
+  document.getElementById("btn-cuenta-salir").addEventListener("click", async () => {
+    try { await pedir("/salir", { method:"POST" }); } catch(e){}
+    storage.removeItem(CLAVE_SESION); pintar();
+    est.textContent = "Listo. Sus planes siguen en este navegador y en su cuenta.";
+  });
+  document.getElementById("btn-cuenta-borrar").addEventListener("click", async () => {
+    if (!confirm("¿Borrar su cuenta? Se borran su mail y los planes guardados en ella. En este navegador los planes quedan.")) return;
+    try { await pedir("", { method:"DELETE" }); storage.removeItem(CLAVE_SESION); pintar(); est.textContent = "Cuenta borrada. No guardamos nada más de ustedes."; }
+    catch(err){ est.textContent = err.message; }
+  });
+  fetch(API + "/estado").then(r => r.json()).then(d => {
+    if (!d.listo) return;
+    caja.classList.remove("oculto"); pintar();
+    if (leerSesion()) window.cuentaProgramarSync();
+  }).catch(() => {});
+})();
+</script>
+<style>
+.cuenta-caja{margin-top:26px;padding:20px;border-radius:18px;background:#EAE6FF;color:#201D35}
+.cuenta-caja h2{font-family:Georgia,serif;color:#27205F;font-size:1.25rem;margin:0 0 8px}
+.cuenta-caja form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.cuenta-caja input[type=email]{flex:1 1 200px;min-height:44px;padding:10px 14px;border:1px solid #5A43C4;border-radius:12px;font:inherit;background:#fff}
+.cuenta-caja a{color:#27205F}
+.cuenta-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.cuenta-estado{min-height:1.2em;font-weight:bold;color:#27205F}
+</style>
 </body>
 </html>
