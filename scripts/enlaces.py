@@ -27,6 +27,7 @@ REGLAS = [
  (r"cuánto se camina|kilómetros caminando", "cuanto-se-camina-disney"),
  (r"días? de lluvia|si llueve|cuando llueve", "lluvia-disney-universal-orlando"),
  (r"cuánto (?:dinero|plata) llevar|gasto por día", "cuanto-dinero-llevar-por-dia-disney"),
+ (r"agentes? de viajes?", "agente-de-viajes-disney-o-solos"),
  (r"alquilar (?:un )?auto|traslado desde el aeropuerto|del aeropuerto (?:a|al) (?:Disney|hotel)", "auto-o-traslado-aeropuerto-orlando"),
 ]
 MAX = 5

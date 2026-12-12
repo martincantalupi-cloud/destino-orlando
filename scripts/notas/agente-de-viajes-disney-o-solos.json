@@ -1,0 +1,37 @@
+{
+ "titulo_seo": "¿Agente de viajes para Disney o solos? Cuándo conviene",
+ "h1": "¿Planificar Disney solos o con agente de viajes? Cuándo conviene cada opción",
+ "descripcion": "Cuánto cuesta un agente de viajes para Disney, qué hace y qué no, cómo reconocer uno certificado y en qué viajes conviene armarlo solos.",
+ "hero": "main-street-usa-magic-kingdom-walt-disney-world-2024.jpg",
+ "hero_alt": "Main Street, U.S.A. en Magic Kingdom con familias caminando hacia el castillo en un día de sol",
+ "bajada_tarjeta": "Con paquete de Disney, un agente certificado no les cuesta más. Con hotel fuera o solo entradas, lo arman solos. Qué hace, qué no y cómo elegir uno.",
+ "relacionadas": [
+  "/blog/calendario-viaje-disney/",
+  "/blog/dormir-dentro-o-fuera-de-disney/",
+  "/blog/vale-la-pena-lightning-lane/"
+ ],
+ "enlazar_desde": {
+  "/blog/disney-world-primera-vez-guia-familias/": "<strong>¿Lo arman solos o con ayuda?</strong> Contamos <a href=\"/blog/agente-de-viajes-disney-o-solos/\">cuándo conviene un agente de viajes para Disney</a>, cuánto cuesta y cómo reconocer uno certificado.",
+  "/blog/calendario-viaje-disney/": "<strong>Si prefieren delegar estas fechas:</strong> miren <a href=\"/blog/agente-de-viajes-disney-o-solos/\">qué hace un agente de viajes para Disney y qué no</a>, y en qué viajes conviene.",
+  "/blog/cuanto-cuesta-disney-2027/": "<strong>¿Y el agente de viajes?</strong> Con paquete de Disney no suma costo: lo explicamos en <a href=\"/blog/agente-de-viajes-disney-o-solos/\">planificar Disney solos o con agente</a>."
+ },
+ "preguntas": [
+  [
+   "¿Cuánto cobra un agente de viajes para Disney?",
+   "Con un paquete o un hotel de Disney, en general nada: a la agencia le paga Disney con una comisión y la familia paga el mismo precio que en la web oficial. Algunas agencias cobran cargo por solo entradas, vuelos sueltos o itinerarios sin reserva."
+  ],
+  [
+   "¿Qué es un agente Earmarked by Disney?",
+   "Es un agente que completó la formación de Disney y se presenta como Authorized Disney Vacation Planner. Trabaja de forma independiente y tiene un nivel, de Bronze a Diamond. Disney no publica una lista oficial."
+  ],
+  [
+   "¿Un agente puede reservar los restaurantes de Disney?",
+   "Sí. Muchos agentes se encargan de las reservas el día que abren, 60 días antes, que es cuando se agotan las más buscadas."
+  ],
+  [
+   "¿Conviene un agente si me alojo fuera de Disney?",
+   "Casi nunca: lo que reserva es poco (las entradas) y puede tener cargo. Con hotel fuera de Disney, lo más práctico es armarlo solos con un calendario de fechas."
+  ]
+ ],
+ "cierre": "Para esta guía nos apoyamos en las fuentes más confiables (la web oficial de <a rel=\"noopener\" target=\"_blank\" href=\"https://disneyworld.disney.go.com/\">Disney</a>, las respuestas de <a rel=\"noopener\" target=\"_blank\" href=\"https://plandisney.disney.go.com/\">planDisney</a> y lo que explican <a rel=\"noopener\" target=\"_blank\" href=\"https://magicguides.com/are-disney-travel-agents-free/\">MagicGuides</a>, <a rel=\"noopener\" target=\"_blank\" href=\"https://www.disneyfoodblog.com/should-i-use-a-travel-agent-for-my-disney-trip-or-disney-cruise/\">Disney Food Blog</a> y <a rel=\"noopener\" target=\"_blank\" href=\"https://allears.net/\">AllEars</a>) y lo cruzamos con lo que aprendimos en más de 10 años y cientos de visitas a los parques. Las condiciones de cada agencia cambian: antes de contratar, pidan por escrito qué cobran y qué incluye."
+}
