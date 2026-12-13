@@ -1,6 +1,12 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"Haunted Mansion", "haunted-mansion-disney"),
+ (r"Expedition Everest", "expedition-everest"),
+ (r"Kilimanjaro Safaris", "kilimanjaro-safaris"),
+ (r"Remy's Ratatouille Adventure", "remys-ratatouille-adventure"),
+ (r"Toy Story Mania!?", "toy-story-mania"),
+ (r"(?:The )?Incredible Hulk Coaster", "incredible-hulk-coaster"),
  (r"(?:Jurassic World )?VelociCoaster", "jurassic-world-velocicoaster"),
  (r"Hagrid's Magical Creatures Motorbike Adventure|Hagrid's", "hagrids-magical-creatures-motorbike-adventure"),
  (r"(?:Harry Potter and the )?Escape from Gringotts", "escape-from-gringotts"),
