@@ -53,7 +53,12 @@ img{max-width:100%}
 .chispa{display:inline-block}
 @media (prefers-reduced-motion:no-preference){.ya li{animation:entra .35s ease both}.ya li:nth-child(2){animation-delay:.06s}.ya li:nth-child(3){animation-delay:.12s}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
-</style></head><body><header class="top"><a href="/" aria-label="Había una vez Orlando, inicio"><img src="/marca/logo-principal.svg" alt="Había una vez Orlando" width="170" height="70"></a><nav aria-label="Principal"><a href="/blog/">Guías</a><a href="/#mis-planes">Mis planes</a></nav></header><main><h1>Entrando a sus planes ✨</h1><p id="msg" role="status" aria-live="polite">Un segundo, estamos abriendo su cuenta…</p>
+</style><style>/* idiomas */
+.idiomas{display:flex;gap:4px;align-items:center;font:700 13px Arial,Helvetica,sans-serif;margin-left:auto}
+.idiomas a,.idiomas span{display:inline-flex;align-items:center;min-height:32px;padding:4px 9px;border-radius:999px;text-decoration:none;color:#27205F;border:1px solid #D8D1F0;background:#FFFCFA}
+.idiomas span{background:#27205F;color:#FFF8EA;border-color:#27205F}
+.ld-top .idiomas{margin-left:12px}
+</style></head><body><header class="top"><a href="/" aria-label="Había una vez Orlando, inicio"><img src="/marca/logo-principal.svg" alt="Había una vez Orlando" width="170" height="70"></a><nav aria-label="Principal"><a href="/blog/">Guías</a><a href="/#mis-planes">Mis planes</a></nav><div class="idiomas" role="navigation" aria-label="Idioma / Language"><span aria-current="true" lang="es">ES</span><a href="/pt/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a></div></header><main><h1>Entrando a sus planes ✨</h1><p id="msg" role="status" aria-live="polite">Un segundo, estamos abriendo su cuenta…</p>
 <p><a id="seguir" href="/#mis-planes" hidden>Ir a Mis planes →</a></p></main><footer style="max-width:720px;margin:0 auto;padding:20px;color:#58536E;font-size:.85rem">Planificador independiente. Sin afiliación con Disney ni Universal.</footer><script>
 (async function(){
   const API = "https://registrador-esperas.mesatruco.workers.dev/cuentas";
