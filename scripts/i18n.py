@@ -339,7 +339,32 @@ def tabla(lg):
 
 def home(lg):
     t = T[lg]
-    escribir(f"/{lg}/", pagina(lg, f"/{lg}/", t["home_t"], t["home_d"], t["home_h1"], t["home_body"]))
+    gs = [json.loads(g.read_text()) for g in GUIAS if g.parent.name == lg]
+    extra = ""
+    if gs:
+        tit = {"pt": "Guias em português", "en": "Guides in English"}[lg]
+        extra = f"<h2>{tit}</h2><ul>" + "".join(f'<li><a href="{d["ruta"]}">{d["h1"]}</a></li>' for d in gs) + "</ul>"
+    body = t["home_body"].replace("<h2>Em breve", extra + "<h2>Em breve").replace("<h2>Coming soon", extra + "<h2>Coming soon")
+    escribir(f"/{lg}/", pagina(lg, f"/{lg}/", t["home_t"], t["home_d"], t["home_h1"], body))
+
+# ---------- guías traducidas: scripts/guias_i18n/<lg>/<slug>.json ----------
+GUIAS = sorted((R / "guias_i18n").glob("*/*.json"))
+for g in GUIAS:
+    d = json.loads(g.read_text()); MAPA.setdefault(d["es"], {})[g.parent.name] = d["ruta"]
+
+def guia(g):
+    d = json.loads(g.read_text()); lg = g.parent.name
+    cuerpo = (g.with_suffix(".html")).read_text()
+    faq = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in d["faq"])
+    titulo_faq = {"pt": "Perguntas frequentes", "en": "FAQ"}[lg]
+    meta = {"pt": "Atualizado em 13 de dezembro de 2026", "en": "Updated December 13, 2026"}[lg]
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": d["h1"], "description": d["desc"], "inLanguage": UI[lg]["lang"],
+           "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": f"{B}/fotos/commons/{d['foto']}",
+           "author": {"@type": "Organization", "name": "Había una vez Orlando", "url": B}, "publisher": {"@type": "Organization", "name": "Había una vez Orlando", "url": B},
+           "mainEntityOfPage": B + d["ruta"]},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in d["faq"]]}]
+    html = f'<p class="meta">{meta}</p>' + cuerpo + f'<h2 id="faq">{titulo_faq}</h2>' + faq
+    escribir(d["ruta"], pagina(lg, d["ruta"], d["titulo"], d["desc"], d["h1"], html, ld=ld, foto=d["foto"]))
 
 # ---------- selector y hreflang en las páginas en español ----------
 def marcar_espanol():
@@ -350,12 +375,12 @@ def marcar_espanol():
         if rel.startswith(("/pt/", "/en/", "/redes/")): continue
         s = f.read_text()
         s = re.sub(r'<style>/\* idiomas \*/.*?</style>', "", s, flags=re.S)
-        s = re.sub(r'<div class="idiomas".*?</div>', "", s, flags=re.S)
+        s = re.sub(r'\s*<div class="idiomas".*?</div>', "", s, flags=re.S)
         s = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">', "", s)
         eq = equivalentes(rel)
         sel = selector("es", eq)
         if '<header class="ld-top">' in s:
-            s = s.replace("</nav>\n  </header>", "</nav>\n    " + sel + "\n  </header>", 1)
+            s = re.sub(r'(<header class="ld-top">.*?</nav>)\s*</header>', lambda m: m.group(1) + "\n    " + sel + "\n  </header>", s, count=1, flags=re.S)
         elif '<header class="top">' in s:
             s = re.sub(r'(<header class="top">.*?</nav>)', lambda m: m.group(1) + sel, s, count=1, flags=re.S)
         else:
@@ -376,6 +401,8 @@ def sitemap():
 if __name__ == "__main__":
     for lg in ("pt", "en"):
         home(lg); calc(lg); alturas(lg); k = tabla(lg)
+    for g in GUIAS: guia(g)
+    print("guías traducidas:", len(GUIAS))
     print("páginas pt/en listas; filas de la tabla:", k)
     print("selector en", marcar_espanol(), "páginas en español")
     sitemap(); print("sitemap ok")
