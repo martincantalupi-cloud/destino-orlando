@@ -1,6 +1,12 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"Guardians of the Galaxy: Cosmic Rewind|Cosmic Rewind", "guardians-of-the-galaxy-cosmic-rewind"),
+ (r"(?:Star Wars: )?Rise of the Resistance", "rise-of-the-resistance"),
+ (r"Slinky Dog Dash", "slinky-dog-dash"),
+ (r"Tower of Terror", "tower-of-terror-disney"),
+ (r"(?:Avatar )?Flight of Passage", "avatar-flight-of-passage"),
+ (r"Frozen Ever After", "frozen-ever-after"),
  (r"Seven Dwarfs Mine Train", "seven-dwarfs-mine-train"),
  (r"Space Mountain", "space-mountain-disney"),
  (r"TRON Lightcycle ?/ ?Run|TRON Lightcycle", "tron-lightcycle-run"),
