@@ -1,33 +1,149 @@
 [
- {"id": "01-agua-gratis", "foto": "main-street-usa-magic-kingdom-walt-disney-world-2024.jpg", "credito": "Jedi94 · CC BY-SA 4.0 · Wikimedia Commons",
+ {
+  "id": "01-agua-gratis",
+  "foto": "main-street-usa-magic-kingdom-walt-disney-world-2024.jpg",
+  "credito": "Jedi94 · CC BY-SA 4.0 · Wikimedia Commons",
   "hook": "En Disney, el agua es *GRATIS.*",
-  "beats": ["En cualquier mostrador que sirva bebidas, pidan un vaso de *agua con hielo.*",
-            "No les cobran nada. *Ni un dólar.*",
-            "Lleven una botella en la mochila y *llénenla todo el día.*"],
-  "cierre": "Con el calor de Orlando, es plata que no se gasta."},
- {"id": "02-rider-switch", "foto": "seven-dwarfs-mine-train-magic-kingdom-1.jpg", "credito": "Carter Johnson · CC BY 2.0 · Wikimedia Commons",
+  "beats": [
+   "En cualquier mostrador que sirva bebidas, pidan un vaso de *agua con hielo.*",
+   "No les cobran nada. *Ni un dólar.*",
+   "Lleven una botella en la mochila y *llénenla todo el día.*"
+  ],
+  "cierre": "Con el calor de Orlando, es plata que no se gasta."
+ },
+ {
+  "id": "02-rider-switch",
+  "foto": "seven-dwarfs-mine-train-magic-kingdom-1.jpg",
+  "credito": "Carter Johnson · CC BY 2.0 · Wikimedia Commons",
   "hook": "Uno de los chicos *no llega a la altura.* ¿Alguien se queda sin subir?",
-  "beats": ["Un adulto espera con el más chico mientras el resto sube.",
-            "Cuando bajan, cambian: el que esperaba sube *sin volver a hacer la fila.*",
-            "Se llama *Rider Switch.* Pídanlo en la entrada de la atracción, antes de la fila."],
-  "cierre": "Nadie se queda sin su montaña rusa."},
- {"id": "03-seis-dias", "foto": "cinderella-castle-january-2021.jpg", "credito": "Backattaxk251 · CC BY-SA 4.0 · Wikimedia Commons",
+  "beats": [
+   "Un adulto espera con el más chico mientras el resto sube.",
+   "Cuando bajan, cambian: el que esperaba sube *sin volver a hacer la fila.*",
+   "Se llama *Rider Switch.* Pídanlo en la entrada de la atracción, antes de la fila."
+  ],
+  "cierre": "Nadie se queda sin su montaña rusa."
+ },
+ {
+  "id": "03-seis-dias",
+  "foto": "cinderella-castle-january-2021.jpg",
+  "credito": "Backattaxk251 · CC BY-SA 4.0 · Wikimedia Commons",
   "hook": "¿6 días de Disney por *casi lo mismo que 4?*",
-  "beats": ["Con 4 días, la entrada sale entre *USD 123 y 182* por día.",
-            "Con 6 días, entre *USD 94 y 146* por día.",
-            "Dos días más de parque por unos *USD 70 a 150* extra por persona."],
+  "beats": [
+   "Con 4 días, la entrada sale entre *USD 123 y 182* por día.",
+   "Con 6 días, entre *USD 94 y 146* por día.",
+   "Dos días más de parque por unos *USD 70 a 150* extra por persona."
+  ],
   "cierre": "Sumen días, no los resten.",
-  "cta": "Hagan la cuenta de su familia en la calculadora gratis:"},
- {"id": "04-express-epic", "foto": "stardust-racers-in-twilight.jpg", "credito": "Gfgbeach · CC0 · Wikimedia Commons",
+  "cta": "Hagan la cuenta de su familia en la calculadora gratis:"
+ },
+ {
+  "id": "04-express-epic",
+  "foto": "stardust-racers-in-twilight.jpg",
+  "credito": "Gfgbeach · CC0 · Wikimedia Commons",
   "hook": "Su hotel trae Express… y en Epic Universe *no sirve.*",
-  "beats": ["Hard Rock, Portofino Bay y Royal Pacific incluyen *Express Unlimited.*",
-            "Sirve en Universal Studios y en Islands of Adventure.",
-            "En Epic Universe se compra aparte. *Aunque duerman en Helios Grand.*"],
-  "cierre": "Ténganlo en cuenta antes de elegir hotel."},
- {"id": "05-media-hora", "foto": "magic-kingdom-monorail-entry-arch.jpg", "credito": "Malpass93 · Dominio público · Wikimedia Commons",
+  "beats": [
+   "Hard Rock, Portofino Bay y Royal Pacific incluyen *Express Unlimited.*",
+   "Sirve en Universal Studios y en Islands of Adventure.",
+   "En Epic Universe se compra aparte. *Aunque duerman en Helios Grand.*"
+  ],
+  "cierre": "Ténganlo en cuenta antes de elegir hotel."
+ },
+ {
+  "id": "05-media-hora",
+  "foto": "magic-kingdom-monorail-entry-arch.jpg",
+  "credito": "Malpass93 · Dominio público · Wikimedia Commons",
   "hook": "*Media hora antes* que todos. Todos los días.",
-  "beats": ["Si duermen en un hotel de Disney, entran *30 minutos antes* a cualquiera de los 4 parques.",
-            "Con el parque casi vacío, esa media hora rinde como *dos horas de la tarde.*",
-            "Úsenla para ir directo a *la atracción más pedida* del parque."],
-  "cierre": "Lleguen antes de la apertura y el día es suyo."}
+  "beats": [
+   "Si duermen en un hotel de Disney, entran *30 minutos antes* a cualquiera de los 4 parques.",
+   "Con el parque casi vacío, esa media hora rinde como *dos horas de la tarde.*",
+   "Úsenla para ir directo a *la atracción más pedida* del parque."
+  ],
+  "cierre": "Lleguen antes de la apertura y el día es suyo."
+ },
+ {
+  "id": "06-alturas",
+  "foto": "slinky-dog-dash-sunset.jpg",
+  "credito": "U+1F360 · CC BY-SA 4.0 · Wikimedia Commons",
+  "hook": "¿Cuánto tiene que medir para su *primera montaña rusa?*",
+  "beats": [
+   "Seven Dwarfs, Big Thunder y Slinky Dog: *97 cm.*",
+   "TRON y Rock 'n' Roller Coaster: *122 cm.*",
+   "La que más pide en Orlando: Hulk, en Universal, con *138 cm.*"
+  ],
+  "cierre": "Midan a los chicos antes de armar el plan.",
+  "cta": "Pongan su altura en la calculadora gratis:"
+ },
+ {
+  "id": "07-lightning-lane-7am",
+  "foto": "big-thunder-mountain-lightning-lane.jpg",
+  "credito": "TheWanderingTraders · CC BY-SA 4.0 · Wikimedia Commons",
+  "hook": "Las filas rápidas de Disney se reservan *a las 7 de la mañana.*",
+  "beats": [
+   "Con hotel de Disney: desde *7 días antes* del check-in, para toda la estadía.",
+   "Sin hotel de Disney: desde *3 días antes* del primer día de su entrada.",
+   "Siempre a las *7:00 hora del Este.* Pongan alarma."
+  ],
+  "cierre": "Las más pedidas, como Slinky Dog Dash, se agotan enseguida."
+ },
+ {
+  "id": "08-restaurantes-60",
+  "foto": "mexico-pavilion-at-night-26891542476.jpg",
+  "credito": "Sam Howzit · CC BY 2.0 · Wikimedia Commons",
+  "hook": "Los restaurantes de Disney se reservan *60 días antes.*",
+  "beats": [
+   "Si duermen en un hotel de Disney, reservan *todo el viaje de una vez* (hasta 10 noches).",
+   "Elijan una comida especial reservada, no todas.",
+   "El resto, mostradores y *pedido por la app:* sin reserva."
+  ],
+  "cierre": "Anoten la fecha: 60 días antes de llegar."
+ },
+ {
+  "id": "09-estacionamiento",
+  "foto": "disney-skyliner-october-2019.jpg",
+  "credito": "Jedi94 · CC BY-SA 4.0 · Wikimedia Commons",
+  "hook": "¿Van en auto a Disney? *USD 35 por día* de estacionamiento.",
+  "beats": [
+   "Se paga una vez y sirve en *los otros parques de Disney* ese mismo día.",
+   "Si duermen en un hotel de Disney, *es gratis.*",
+   "En Universal también son *USD 35 por día.*"
+  ],
+  "cierre": "Súmenlo al presupuesto antes de alquilar."
+ },
+ {
+  "id": "10-fechas-baratas",
+  "foto": "kilimanjaro-safaris-elephants.jpg",
+  "credito": "Eliedion · CC BY-SA 4.0 · Wikimedia Commons",
+  "hook": "Los días *más baratos* de Disney en 2027.",
+  "beats": [
+   "*Agosto y septiembre* tienen las entradas más baratas del año.",
+   "Un día en Animal Kingdom arranca en *USD 119* más impuestos.",
+   "En las fiestas llega a *USD 229* en Magic Kingdom y EPCOT."
+  ],
+  "cierre": "Mover la fecha unas semanas cambia toda la cuenta.",
+  "cta": "Hagan la cuenta de su viaje en la calculadora gratis:"
+ },
+ {
+  "id": "11-universal-hora-antes",
+  "foto": "hogsmeade-station-islands-of-adventure-hogwarts-express-sept2018.jpg",
+  "credito": "Rob Bixby · CC BY 2.0 · Wikimedia Commons",
+  "hook": "En Universal, los del hotel entran *una hora antes.*",
+  "beats": [
+   "Se llama *Early Park Admission:* un parque y algunas atracciones, hasta 1 hora antes.",
+   "Ojo: en ese horario *el Express no siempre funciona.*",
+   "Cuenten con la fila común para las primeras y aprovechen que el parque recién abre."
+  ],
+  "cierre": "La primera hora rinde el doble."
+ },
+ {
+  "id": "12-precios-snacks",
+  "foto": "two-dole-whips-7192440156.jpg",
+  "credito": "Steven Miller · CC BY 2.0 · Wikimedia Commons",
+  "hook": "¿Cuánto sale un *helado* en Disney?",
+  "beats": [
+   "El helado con forma de Mickey: *USD 6,49.* El pretzel: *USD 8,49.*",
+   "El balde de palomitas de recuerdo: *USD 14,29.*",
+   "Y la recarga del balde: *USD 2,49.* Ese es el truco."
+  ],
+  "cierre": "Un tope por día para gustitos salva el viaje."
+ }
 ]
