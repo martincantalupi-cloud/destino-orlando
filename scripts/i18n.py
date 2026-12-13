@@ -392,7 +392,7 @@ def marcar_espanol():
 
 def sitemap():
     sm = (W / "sitemap.xml").read_text()
-    urls = ["/pt/", "/en/"] + [m[lg] for m in MAPA.values() for lg in ("pt", "en") if m.get(lg) not in ("/pt/", "/en/")]
+    urls = ["/pt/", "/en/"] + [m[lg] for m in MAPA.values() for lg in ("pt", "en") if m.get(lg) and m[lg] not in ("/pt/", "/en/")]
     for u in urls:
         if f"<loc>{B}{u}</loc>" not in sm:
             sm = sm.replace("</urlset>", f"  <url><loc>{B}{u}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>")
