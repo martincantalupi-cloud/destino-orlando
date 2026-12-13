@@ -1,6 +1,11 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"Seven Dwarfs Mine Train", "seven-dwarfs-mine-train"),
+ (r"Space Mountain", "space-mountain-disney"),
+ (r"TRON Lightcycle ?/ ?Run|TRON Lightcycle", "tron-lightcycle-run"),
+ (r"Big Thunder Mountain(?: Railroad)?", "big-thunder-mountain-railroad"),
+ (r"Peter Pan's Flight", "peter-pans-flight"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),
