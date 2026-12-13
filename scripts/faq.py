@@ -90,6 +90,12 @@ FAQS = {
   ("¿Qué hay en Hollywood Studios en Navidad?", "Hasta el 6 de enero de 2027, Sunset Seasons Greetings con luces y proyecciones en la torre de Tower of Terror, el final navideño del show de Frozen y Toy Story Land decorada, todo con la entrada común. Jollywood Nights es una fiesta aparte, con entrada propia."),
   ("¿Qué días cierra temprano Hollywood Studios en diciembre?", "Las noches de Jollywood Nights: el 12, 14, 19, 21 y 23 de diciembre, y el 3 y 5 de enero de 2027. Esos días cierra hacia las 7 de la tarde para la entrada común."),
  ]),
+ "mejores-atracciones-animal-kingdom": ('<h2 id="armen-su-plan-gratis">', [
+  ("¿Cuáles son las atracciones imperdibles de Animal Kingdom?", "Avatar Flight of Passage, Expedition Everest, Kilimanjaro Safaris, Na'vi River Journey y Festival of the Lion King. Con chicos chiquitos, el safari, Na'vi River Journey y los shows son para cualquier altura."),
+  ("¿A qué hora conviene hacer el safari?", "A primera hora: con el fresco, los animales están más activos. Al mediodía muchos duermen la siesta."),
+  ("¿Qué hay en Animal Kingdom en Navidad?", "Hasta el 6 de enero de 2027, Merry Menagerie con títeres gigantes de animales del Ártico en Discovery Island, el Árbol de la Vida con su show navideño al anochecer, Mickey y Minnie con ropa de fiesta y Santa cerca del teatro de Finding Nemo, todo con la entrada común."),
+  ("¿Sigue abierto DINOSAUR?", "No. DINOSAUR cerró para siempre el 2 de febrero de 2026. DinoLand U.S.A. se transforma en Tropical Americas, que llega en 2027."),
+ ]),
 }
 def slug(t): return "pf-" + re.sub(r"[^a-z0-9]+", "-", t.lower().translate(str.maketrans("áéíóúñ¿?", "aeioun  "))).strip("-")[:50]
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else "web")
