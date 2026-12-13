@@ -1,0 +1,31 @@
+{
+ "titulo_seo": "My Disney Experience en español: cómo activarla",
+ "h1": "My Disney Experience en español: cómo poner la app de Disney en nuestro idioma",
+ "descripcion": "La app My Disney Experience ya funciona en español. Cómo activarla en iPhone y Android, qué partes están traducidas y cuáles siguen en inglés.",
+ "hero": "main-street-usa-magic-kingdom-walt-disney-world-2024.jpg",
+ "hero_alt": "Main Street, U.S.A. en Magic Kingdom con familias caminando hacia el castillo",
+ "bajada_tarjeta": "La app de Disney ya está en español: cómo activarla en iPhone y Android y qué partes siguen en inglés.",
+ "relacionadas": [
+  "/blog/disney-sin-hablar-ingles/",
+  "/blog/vale-la-pena-lightning-lane/",
+  "/blog/disney-world-primera-vez-guia-familias/"
+ ],
+ "enlazar_desde": {
+  "/blog/disney-sin-hablar-ingles/": "<strong>Buena noticia:</strong> la app My Disney Experience ya funciona en español. Les contamos <a href=\"/blog/my-disney-experience-en-espanol/\">cómo activarla y qué partes siguen en inglés</a>."
+ },
+ "preguntas": [
+  [
+   "¿La app My Disney Experience está en español?",
+   "Sí. Desde el 1 de julio de 2026 casi toda la app está en español: tiempos de espera, reservas de restaurantes y Lightning Lane. Los menús para pedir comida por la app y la compra de recuerdos siguen en inglés por ahora."
+  ],
+  [
+   "¿Cómo cambio el idioma de My Disney Experience?",
+   "La app no tiene un ajuste de idioma propio: usa el del teléfono. En iPhone se cambia en Ajustes, en la app My Disney Experience, Idioma preferido. En Android 13 o más nuevo, en Ajustes, Sistema, Idiomas, Idiomas de las apps."
+  ],
+  [
+   "¿Qué hago si My Disney Experience no aparece en los ajustes de idioma?",
+   "Actualicen la app desde la tienda de apps y vuelvan a mirar."
+  ]
+ ],
+ "cierre": "Para esta guía nos apoyamos en las fuentes más confiables (la <a rel=\"noopener\" target=\"_blank\" href=\"https://disneyworld.disney.go.com/faq/my-disney-experience/change-app-language/\">ayuda oficial de Disney sobre el idioma de la app</a>, <a rel=\"noopener\" target=\"_blank\" href=\"https://insidethemagic.net/?p=835025\">Inside the Magic</a>, <a rel=\"noopener\" target=\"_blank\" href=\"https://www.laughingplace.com/disney-parks/disney-app-spanish-translations/\">Laughing Place</a> y <a rel=\"noopener\" target=\"_blank\" href=\"https://wdwnt.com/2026/07/spanish-translations-debut-on-walt-disney-world-disneyland-apps/\">WDWNT</a>) y lo cruzamos con lo que aprendimos en más de 10 años y cientos de visitas a los parques. Disney actualiza la app seguido: antes de viajar, denle una última mirada a su ayuda oficial."
+}
