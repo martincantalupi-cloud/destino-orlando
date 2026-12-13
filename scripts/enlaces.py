@@ -1,6 +1,12 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"(?:Jurassic World )?VelociCoaster", "jurassic-world-velocicoaster"),
+ (r"Hagrid's Magical Creatures Motorbike Adventure|Hagrid's", "hagrids-magical-creatures-motorbike-adventure"),
+ (r"(?:Harry Potter and the )?Escape from Gringotts", "escape-from-gringotts"),
+ (r"Mario Kart: Bowser's Challenge", "mario-kart-bowsers-challenge"),
+ (r"Stardust Racers", "stardust-racers"),
+ (r"(?:Harry Potter and the )?Battle at the Ministry", "battle-at-the-ministry"),
  (r"Guardians of the Galaxy: Cosmic Rewind|Cosmic Rewind", "guardians-of-the-galaxy-cosmic-rewind"),
  (r"(?:Star Wars: )?Rise of the Resistance", "rise-of-the-resistance"),
  (r"Slinky Dog Dash", "slinky-dog-dash"),
