@@ -68,7 +68,7 @@ FAQS = {
  ]),
  "mejores-atracciones-magic-kingdom": ('<h2 id="armen-su-plan-gratis">', [
   ("¿Cuáles son las atracciones imperdibles de Magic Kingdom?", "Haunted Mansion, TRON Lightcycle / Run, Pirates of the Caribbean, Seven Dwarfs Mine Train y Space Mountain. Pirates se puede subir hasta el domingo 10 de enero de 2027. Con chicos chiquitos, sumen Peter Pan's Flight y \"it's a small world\"."),
-  ("¿Qué atracciones de Magic Kingdom están cerradas?", "Tiana's Bayou Adventure reabre el 18 de diciembre de 2026. Pirates of the Caribbean cierra el 11 de enero de 2027 y vuelve hacia fines de 2027. Carousel of Progress reabre a fines de la primavera boreal de 2027, y la estación Frontierland del tren sigue cerrada, sin fecha."),
+  ("¿Qué atracciones de Magic Kingdom están cerradas?", "Tiana's Bayou Adventure volvió a abrir el 12 de diciembre de 2026. Pirates of the Caribbean cierra el 11 de enero de 2027 y vuelve hacia fines de 2027. Carousel of Progress reabre a fines de la primavera boreal de 2027, y la estación Frontierland del tren sigue cerrada, sin fecha."),
   ("¿Qué atracciones de Magic Kingdom no entran en el Multi Pass?", "TRON Lightcycle / Run y Seven Dwarfs Mine Train. Las dos van con Single Pass, que se paga aparte por atracción, o con la fila común: a primera hora es cuando menos se espera."),
   ("¿Qué altura piden las montañas rusas de Magic Kingdom?", "The Barnstormer, 89 cm; Seven Dwarfs Mine Train y Big Thunder Mountain, 97 cm; Tiana's Bayou Adventure, 102 cm; Space Mountain, 112 cm, y TRON, 122 cm."),
  ]),
