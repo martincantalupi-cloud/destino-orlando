@@ -93,7 +93,7 @@ A = [
 <h2>Cuándo ir</h2>
 <p>A primera hora, cuando la espera es mínima. Si la reservan en el Multi Pass, elíjanla entre las primeras, porque es de las más buscadas. De noche, con el paisaje iluminado, también vale la pena.</p>
 <h2>Para seguir el día</h2>
-<p>En Frontierland y Adventureland, a pocos pasos, están Tiana's Bayou Adventure (102 cm; moja, sobre todo adelante) y Pirates of the Caribbean, un paseo en bote sin altura mínima. Todo el parque, en {MK}.</p>""",
+<p>En Frontierland y Adventureland, a pocos pasos, están <a href="/blog/tianas-bayou-adventure/">Tiana's Bayou Adventure</a> (102 cm; moja, sobre todo adelante) y Pirates of the Caribbean, un paseo en bote sin altura mínima. Todo el parque, en {MK}.</p>""",
   faq=[("¿Cuánto hay que medir para Big Thunder Mountain?","97 cm (38 pulgadas), lo mismo que Seven Dwarfs Mine Train."),
        ("¿Big Thunder Mountain moja?","Puede mojar un poco: en un tramo pasa bajo una cascada."),
        ("¿Big Thunder Mountain entra en el Multi Pass?","Sí, y está entre las más buscadas: elíjanla entre las primeras al reservar.")]),
