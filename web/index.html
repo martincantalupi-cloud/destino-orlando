@@ -2618,7 +2618,8 @@ function ordenDelDia(cod, iso, ajuste){
   // Con lluvia, primero lo que es bajo techo (las oscuras), después el resto.
   const orden = llueve ? elegidas.slice().sort((x, y) => (y.os ? 1 : 0) - (x.os ? 1 : 0) || x.rank - y.rank) : elegidas;
   const dia = orden.slice(0, cupo).sort((x, y) => x.mo - y.mo || x.rank - y.rank);
-  return { dia, sacadas, alt, grupo, sem };
+  const bebe = !alt && grupo.includes("bebe");
+  return { dia, sacadas, alt, grupo, sem, bebe };
 }
 function renderOrdenDia(cod, iso){
   const asign = (state && state.asignaciones && state.asignaciones[iso]) || {};
@@ -2632,6 +2633,7 @@ function renderOrdenDia(cod, iso){
     const mom = a.mo !== ultimo ? `<span class="od-mom">${MOMENTOS[a.mo]}</span>` : ""; ultimo = a.mo;
     let alto;
     if (!a.cm) alto = `<span class="od-ok">✅ Cualquier altura</span>`;
+    else if (r.bebe) alto = `<span class="od-no">⛔ El bebé no llega (${a.cm} cm)</span> · <span>👨‍👧 Pidan ${esU ? "Child Swap" : "cambio de padres"} en la entrada</span>`;
     else if (!r.alt) alto = `<span>📏 Desde ${a.cm} cm${esU ? " (según la guía; se confirma en la entrada)" : ""}</span>`;
     else if (r.alt >= a.cm) alto = `<span class="od-ok">✅ Suben todos (${a.cm} cm)</span>`;
     else alto = `<span class="od-no">⛔ El más bajito no llega (${a.cm} cm)</span> · <span>👨‍👧 Pidan cambio de padres en la entrada</span>`;
@@ -2639,7 +2641,8 @@ function renderOrdenDia(cod, iso){
     return pre + `<li>${mom}<b>${k + 1}. ${escaparHTML(a.n)}</b>${alto}${extras ? `<small>${extras}</small>` : ""}${a.t ? `<small>${escaparHTML((a.t.charAt(0).toUpperCase() + a.t.slice(1)).replace(/\*\*/g, ""))}</small>` : ""}${a.ojo ? `<small class="od-ojo">⚠️ ${escaparHTML(a.ojo)}</small>` : ""}</li>`;
   }).join("");
   const motivo = ajuste === "subir" ? "" : ` por lo que marcaron en <a href="#familia">Su familia</a>`;
-  const sac = r.sacadas.length ? `<p class="od-sacadas">Sacamos ${r.sacadas.map(s => `${escaparHTML(s[0])} (${s[1]})`).join(", ")}${ajuste ? "" : motivo}.</p>` : "";
+  const porFamilia = r.sacadas.some(s => s[1] !== "cerrada en su fecha");
+  const sac = r.sacadas.length ? `<p class="od-sacadas">Sacamos ${r.sacadas.map(s => `${escaparHTML(s[0])} (${s[1]})`).join(", ")}${ajuste || !porFamilia ? "" : motivo}.</p>` : "";
   const sinPerfil = perfil() ? "" : `<p class="od-sacadas">Cuéntennos <a href="#familia">quiénes van y la altura del más bajito</a> y el orden se arma para ustedes.</p>`;
   const chips = `<div class="od-ajustes" role="group" aria-label="Cambiar el día en un toque">${AJUSTES_DIA.map(([k, t]) =>
     `<button type="button" class="od-chip" data-iso="${iso}" data-ajuste="${k}" aria-pressed="${ajuste === k ? "true" : "false"}">${t}</button>`).join("")}</div>`;
@@ -2688,8 +2691,11 @@ function tipsPerfil(cod){
   if (m.includes("oscuridad")) t.push("Varias atracciones son a oscuras: miren juntos un video antes de hacer la fila.");
   return t.slice(0, 2);
 }
+const AVISO_BEBE = `<p>📏 <strong>Viajan con bebé:</strong> en lo que pide altura, uno sube y el otro se queda con el bebé; después cambian sin volver a hacer la fila (el <a href="/blog/cambio-de-padres-rider-switch/">cambio de padres</a>; en Universal se llama Child Swap). Si nos dicen <a href="#familia">cuánto mide</a>, les marcamos a cuáles ya llega.</p>`;
+function bebeSinAltura(p){ return !!(p && !p.altura && (p.grupo || []).includes("bebe")); }
 function avisoAlturaDia(cod){
   const p = perfil();
+  if (bebeSinAltura(p) && (ALTURAS_DISNEY[cod] || PARQUES_UNIVERSAL_ALTURA.includes(cod))) return `<div class="hoy-altura">${AVISO_BEBE}</div>`;
   if (p && p.altura && PARQUES_UNIVERSAL_ALTURA.includes(cod)){
     const lu = noPuedeSubirU(cod);
     if (lu === null) return `<div class="hoy-altura"><p>📏 ${NOTA_ALTURAS_UNIVERSAL}</p></div>`;
@@ -2711,7 +2717,7 @@ function tarjetaPerfil(){
   const partes = [];
   if (quienes.length) partes.push(`Viajan ${quienes.join(", ").replace(/, ([^,]*)$/, " y $1")}`);
   if (p.hotel) partes.push(TXT_HOTEL[p.hotel]);
-  let alturas = "";
+  let alturas = bebeSinAltura(p) ? AVISO_BEBE : "";
   if (p.altura){
     const conLimite = Object.keys(ALTURAS_DISNEY).map(c => [c, noPuedeSubir(c)]).filter(([, no]) => no.length);
     const conLimiteU = ["US","IOA","EU"].map(c => [c, noPuedeSubirU(c) || []]).filter(([, no]) => no.length);
