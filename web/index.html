@@ -1230,7 +1230,7 @@ const TRIP = {
     "2027-03-08": { parque:"LIBRE", hopper:false, parque2:null, notas:"Llegada: día liviano. Check-in, agua y protector solar, y a dormir temprano." },
     "2027-03-09": { parque:"MK",    hopper:false, parque2:null, notas:"Llegar antes de que abra. Descanso después de almorzar y volver para los fuegos." },
     "2027-03-10": { parque:"EP",    hopper:false, parque2:null, notas:"Atracciones grandes a la mañana; países y show nocturno a la tarde." },
-    "2027-03-11": { parque:"LIBRE", hopper:false, parque2:null, notas:"Descanso: pileta, siesta y compras tranquilas." },
+    "2027-03-11": { parque:"LIBRE", hopper:false, parque2:null, notas:"Descanso: piscina, siesta y compras tranquilas." },
     "2027-03-12": { parque:"HS",    hopper:false, parque2:null, notas:"Elegir dos imperdibles e ir directo a uno apenas abre." },
     "2027-03-13": { parque:"US",    hopper:false, parque2:null, notas:"O Animal Kingdom, si prefieren quedarse en Disney. Mochila liviana: hay lockers." },
     "2027-03-14": { parque:"LIBRE", hopper:false, parque2:null, notas:"Vuelta a casa: valijas armadas desde la noche anterior." }
@@ -2029,21 +2029,45 @@ function etiquetaFecha(iso){
   const k = ej.indexOf(iso);
   return k >= 0 ? `${formatearFecha(iso)}<small>Día ${k + 1} de ${ej.length} · ejemplo</small>` : formatearFecha(iso);
 }
-// Borrador inicial: llegada y vuelta livianas, parques alternados y un descanso cada tres días de parque
+// Borrador inicial: llegada y vuelta livianas, parques alternados y un descanso cada tres días de parque.
+// El orden depende del hotel: con hotel de Universal van primero los parques de Universal.
 const ROTACION = ["MK","EP","HS","AK","EU","IOA","US"];
-function borradorViaje(total){
-  const llegada = { parque:"LIBRE", hopper:false, parque2:null, notas:"Llegada: instalarse, compras livianas y descanso" };
-  const vuelta = { parque:"LIBRE", hopper:false, parque2:null, notas:"Vuelta a casa" };
-  const descanso = { parque:"LIBRE", hopper:false, parque2:null, notas:"Día de descanso: pileta, compras o lo que pida el cuerpo" };
+const ROTACION_UNIVERSAL = ["US","IOA","EU","MK","EP","HS","AK"];
+const NOTAS_BORRADOR = ["Llegada: instalarse, compras livianas y descanso", "Vuelta a casa", "Día de descanso: piscina, compras o lo que pida el cuerpo", "Día de descanso: pileta, compras o lo que pida el cuerpo", ""];
+function rotacionPara(hotel){ return hotel === "universal" ? ROTACION_UNIVERSAL : ROTACION; }
+function borradorViaje(total, hotel){
+  const rot = rotacionPara(hotel);
+  const llegada = { parque:"LIBRE", hopper:false, parque2:null, notas:NOTAS_BORRADOR[0] };
+  const vuelta = { parque:"LIBRE", hopper:false, parque2:null, notas:NOTAS_BORRADOR[1] };
+  const descanso = { parque:"LIBRE", hopper:false, parque2:null, notas:NOTAS_BORRADOR[2] };
   const plan = [];
   let parques = 0, seguidos = 0;
   for (let i = 0; i < total; i++){
     if (i === 0) plan.push(clonar(llegada));
     else if (total >= 3 && i === total - 1) plan.push(clonar(vuelta));
     else if (total >= 8 && seguidos === 3 && i < total - 2){ plan.push(clonar(descanso)); seguidos = 0; }
-    else { plan.push({ parque: ROTACION[parques % ROTACION.length], hopper:false, parque2:null, notas:"" }); parques++; seguidos++; }
+    else { plan.push({ parque: rot[parques % rot.length], hopper:false, parque2:null, notas:"" }); parques++; seguidos++; }
   }
   return plan;
+}
+// ¿La familia todavía no tocó el borrador? Solo así se puede rehacer sin perder nada suyo.
+function esBorradorSinTocar(hotelAntes){
+  const v = state.viaje;
+  if (!v || !Array.isArray(v.dias) || !v.dias.length) return false;
+  const b = borradorViaje(v.dias.length, hotelAntes);
+  return v.dias.every((iso, i) => {
+    const a = state.asignaciones[iso];
+    return a && a.parque === b[i].parque && !a.hopper && !a.parque2 && NOTAS_BORRADOR.includes(a.notas || "") && !(state.alojamiento[iso] || "").trim();
+  });
+}
+// Si cambia el hotel y el borrador sigue intacto, se rehace con el orden que conviene a ese hotel.
+function rehacerBorradorPorHotel(hotelAntes, hotelAhora){
+  if (rotacionPara(hotelAntes) === rotacionPara(hotelAhora)) return false;
+  if (!esBorradorSinTocar(hotelAntes)) return false;
+  const v = state.viaje;
+  const b = borradorViaje(v.dias.length, hotelAhora);
+  v.dias.forEach((iso, i) => { state.asignaciones[iso] = b[i]; });
+  return true;
 }
 function diasRestantes(isoLlegada){
   const hoy = new Date(); const hoyUTC = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
@@ -2210,7 +2234,7 @@ function prepararPrimerPaso(){
     const dias = generarDias(inicio, sumarDias(inicio, cantDias - 1));
     const referencia = anterior || state.viajeGuardado;
     const previos = (referencia && referencia.dias) ? referencia.dias : [];
-    const borrador = borradorViaje(dias.length);
+    const borrador = borradorViaje(dias.length, state.perfil && state.perfil.hotel);
     dias.forEach((iso, i) => {
       // Respeta los días que la familia ya armó; los nuevos arrancan con el borrador
       if (!previos.includes(iso) || !state.asignaciones[iso]){
@@ -2367,7 +2391,7 @@ document.getElementById("btn-volver-ejemplo").addEventListener("click", () => {
 
 /* Frase del día: el plan también tiene que emocionar */
 const FRASES_PARQUE = {
-  LIBRE: "Un día para bajar un cambio: pileta, compras o siesta.",
+  LIBRE: "Un día para bajar un cambio: piscina, compras o siesta.",
   MK:  "🏰 El día de los fuegos: quédense hasta el final.",
   EP:  "🌐 La vuelta al mundo en un día, con comida de cada país.",
   HS:  "🎬 Día de películas, montañas rusas y gritos compartidos.",
@@ -2377,7 +2401,7 @@ const FRASES_PARQUE = {
   US:  "🎥 Día de cine y adrenalina: elijan juntos el primer juego.",
   IOA: "🦸 Lleven ropa de recambio: hay juegos que mojan en serio.",
   EU:  "✨ El parque más nuevo: lleguen antes de que abra.",
-  VB:  "🌋 Día de agua y descanso, entre toboganes y la pileta de olas."
+  VB:  "🌋 Día de agua y descanso, entre toboganes y la piscina de olas."
 };
 function fraseDelDia(asign, iso){
   const dias = diasDelViaje();
@@ -2493,7 +2517,7 @@ const PRIMERO_PARQUE = {
   TL:  ["Lleguen a la apertura para elegir reposeras a la sombra.", "Protector solar resistente al agua cada 2 horas.", "Calzado para el agua: el piso quema.", "Con tormenta eléctrica cierran las atracciones de agua: tengan plan B.", "Lleven una bolsa estanca para el celular.", "Un locker los deja tranquilos con las cosas."],
   BB:  ["Lleguen a la apertura para elegir reposeras a la sombra.", "Protector solar resistente al agua cada 2 horas.", "Calzado para el agua: el piso quema.", "Con tormenta eléctrica cierran las atracciones de agua: tengan plan B.", "Lleven una bolsa estanca para el celular.", "Un locker los deja tranquilos con las cosas."],
   VB:  ["Lleguen a la apertura para elegir reposeras a la sombra.", "Protector solar resistente al agua cada 2 horas.", "Calzado para el agua: el piso quema.", "Con tormenta eléctrica cierran las atracciones de agua: tengan plan B.", "Lleven una bolsa estanca para el celular.", "Un locker los deja tranquilos con las cosas."],
-  LIBRE:["Día para bajar un cambio: pileta, siesta, compras o nada.", "Recarguen energía: mañana vuelve la aventura.", "Buen día para lavar ropa y revisar el plan de los próximos días.", "Miren juntos las fotos de ayer y elijan la mejor.", "Si hay ganas, un paseo tranquilo sin entrada: hay mucho para ver en Orlando.", "Acuéstense temprano: los días de parque arrancan con la apertura."]
+  LIBRE:["Día para bajar un cambio: piscina, siesta, compras o nada.", "Recarguen energía: mañana vuelve la aventura.", "Buen día para lavar ropa y revisar el plan de los próximos días.", "Miren juntos las fotos de ayer y elijan la mejor.", "Si hay ganas, un paseo tranquilo sin entrada: hay mucho para ver en Orlando.", "Acuéstense temprano: los días de parque arrancan con la apertura."]
 };
 
 const TIPS_LLEGADA = ["Sin apuro: hagan el check-in, coman rico y descansen.", "Compren agua y protector solar para toda la semana.", "Duerman temprano: mañana empieza la magia."];
@@ -2762,9 +2786,12 @@ function prepararFamilia(){
     }
     const marcados = n => [...form.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
     const anterior = state.perfil;
+    const asignacionesAntes = Object.assign({}, state.asignaciones);
     state.perfil = { grupo:marcados("grupo"), altura: altura ? Math.max(1, Math.round(altura)) : null, gustos:marcados("gustos"), miedos:marcados("miedos"), hotel:marcados("hotel")[0] || null, presupuesto:marcados("presupuesto")[0] || null, actualizado:new Date().toISOString() };
+    const reordenado = rehacerBorradorPorHotel(anterior ? anterior.hotel : null, state.perfil.hotel);
     if (!guardarEstado()){
       state.perfil = anterior;
+      state.asignaciones = asignacionesAntes;
       const est = document.getElementById("estado-familia");
       est.className = "estado-paso error";
       est.textContent = "No pudimos guardar sus respuestas. Siguen en el formulario: prueben de nuevo.";
@@ -2773,7 +2800,7 @@ function prepararFamilia(){
     if (!anterior) registrarEvento("profile_saved");
     renderItinerario();
     if (typeof lluviaDesde === "function") lluviaDesde(document.getElementById("btn-guardar-familia"), 30);
-    avisar("¡Listo! Su plan ya sabe quiénes van ✨");
+    avisar(reordenado ? (state.perfil.hotel === "universal" ? "¡Listo! Como duermen en un hotel de Universal, pusimos primero sus parques ✨" : "¡Listo! Acomodamos el orden de los parques para su hotel ✨") : "¡Listo! Su plan ya sabe quiénes van ✨");
     location.hash = "hoy";
   });
 }
@@ -3194,7 +3221,7 @@ function celebrarPlan(){
   mostrarVelo({
     claro: true,
     ms: 2000,
-    mensajes: ["Armando su borrador día por día…", "Guardando un descanso para la pileta…", "Dejando lugar para los fuegos artificiales…"],
+    mensajes: ["Armando su borrador día por día…", "Guardando un descanso para la piscina…", "Dejando lugar para los fuegos artificiales…"],
     alTerminar: () => {
       const destino = document.querySelector("#estado-viaje .btn") || document.getElementById("estado-viaje");
       if (!destino) return;
