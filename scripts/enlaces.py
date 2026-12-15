@@ -25,6 +25,7 @@ REGLAS = [
  (r"Big Thunder Mountain(?: Railroad)?", "big-thunder-mountain-railroad"),
  (r"Peter Pan's Flight", "peter-pans-flight"),
  (r"Tiana's Bayou Adventure", "tianas-bayou-adventure"),
+ (r"Pirates of the Caribbean", "pirates-of-the-caribbean-disney"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),

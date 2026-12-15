@@ -43,7 +43,7 @@ A = [
 <p>Ojo con estos primeros días: después de una reapertura, la atracción puede frenar un rato o abrir más tarde mientras terminan de ajustarla. Antes de cruzar el parque, miren en la app si figura abierta.</p>
 <p>Con el Multi Pass, elíjanla entre las primeras: es de las que se agotan antes, sobre todo en temporada alta. Antes de pagar, lean {LL}.</p>
 <h2>Para seguir el día</h2>
-<p>Big Thunder Mountain Railroad queda al lado, en Frontierland, y pide 97 cm. Pirates of the Caribbean, a pocos pasos en Adventureland, es un paseo en bote sin altura mínima, pero cierra desde el 11 de enero de 2027 hasta fines de 2027: si viajan antes, no se la pierdan. Todo el parque, en {MK}.</p>""",
+<p>Big Thunder Mountain Railroad queda al lado, en Frontierland, y pide 97 cm. <a href="/blog/pirates-of-the-caribbean-disney/">Pirates of the Caribbean</a>, a pocos pasos en Adventureland, es un paseo en bote sin altura mínima, pero cierra desde el 11 de enero de 2027 hasta fines de 2027: si viajan antes, no se la pierdan. Todo el parque, en {MK}.</p>""",
   faq=[("¿Tiana's Bayou Adventure está abierta?","Sí. Volvió a abrir el 12 de diciembre de 2026, después de estar cerrada por mantenimiento desde el 2 de noviembre. En los primeros días puede tener pausas: miren su estado en la app antes de ir."),
        ("¿Cuánto hay que medir para Tiana's Bayou Adventure?","102 cm (40 pulgadas). Si alguien no llega, el cambio de padres permite que el resto suba sin volver a hacer la fila."),
        ("¿Tiana's Bayou Adventure moja mucho?","Sí, sobre todo en la bajada final y en los asientos de adelante. Un poncho liviano y una bolsa para el celular resuelven."),
