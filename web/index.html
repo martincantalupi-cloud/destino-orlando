@@ -150,6 +150,33 @@ button:active{ transform:scale(.98); }
 .resumen-viaje{ margin:8px 0 0; font-size:.875rem; color:var(--muted); }
 .resumen-viaje a{ color:var(--violet); font-weight:700; }
 .cuenta{ display:inline-block; margin-top:2px; color:var(--mint); font-weight:700; }
+/* La plata de cada día (calculadora dentro del plan, 16 dic) */
+.plata{ background:var(--paper); border:1px solid var(--borde); border-radius:var(--radius-card); padding:16px; margin-bottom:14px; }
+.plata > summary{ list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; min-height:44px; }
+.plata > summary::-webkit-details-marker{ display:none; }
+.plata > summary h2{ margin:0; font-size:1.3rem; color:var(--indigo); }
+.plata-tot{ font-weight:700; color:var(--violet); font-size:.95rem; }
+.plata-tot::after{ content:" ▾"; }
+.plata[open] .plata-tot::after{ content:" ▴"; }
+.plata-cuerpo{ margin-top:8px; }
+.plata-intro{ margin:0 0 10px; font-size:.9rem; color:var(--muted); }
+.plata-ops{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; padding:0; border:0; }
+.plata-ops legend{ font-size:.9rem; font-weight:700; color:var(--indigo); margin-bottom:6px; padding:0; }
+.plata-ops label{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 14px; border:2px solid var(--borde); border-radius:999px; background:#fff; font-size:.9rem; cursor:pointer; }
+.plata-ops label:has(input:checked){ border-color:var(--violet); background:var(--lavender); color:var(--indigo); font-weight:700; }
+.plata-ops input{ width:18px; height:18px; accent-color:var(--violet); }
+.plata-quienes{ margin:0 0 10px; font-size:.9rem; }
+.plata-quienes summary{ cursor:pointer; color:var(--violet); font-weight:700; min-height:44px; display:flex; align-items:center; }
+.plata-quienes .fila-num{ display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
+.plata-quienes label{ display:grid; gap:4px; font-size:.85rem; color:var(--muted); }
+.plata-quienes input{ width:90px; min-height:44px; padding:6px 10px; border:2px solid var(--borde); border-radius:12px; font-size:16px; }
+.plata-res{ background:var(--cream); border-radius:14px; padding:12px 14px; }
+.plata-num{ font-family:Georgia,serif; font-size:1.45rem; color:var(--indigo); margin:0; line-height:1.25; }
+.plata-num small{ display:block; font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:var(--muted); }
+.plata-lista{ margin:8px 0 0; padding-left:18px; font-size:.88rem; }
+.plata-lista li{ margin:2px 0; }
+.plata-nota{ margin:8px 0 0; font-size:.82rem; color:var(--muted); }
+.plata-nota a{ color:var(--violet); font-weight:700; }
 
 .orden-dia{ background:var(--cream, #FFF8EA); border:1px solid var(--lavender, #EAE6FF); border-radius:14px; padding:10px 12px; margin:12px 0; }
 .orden-dia summary{ cursor:pointer; font-weight:bold; color:var(--violet, #5A43C4); min-height:44px; display:flex; align-items:center; }
@@ -1106,6 +1133,7 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
   <!-- ===================== ITINERARIO ===================== -->
   <section id="pantalla-itinerario" class="pantalla activa">
     <div id="itinerario-resumen"></div>
+    <div id="itinerario-plata"></div>
     <div id="itinerario-lista"></div>
   </section>
 
@@ -1443,7 +1471,8 @@ function cargarEstado(){
       viajeGuardado: cargado.viajeGuardado || null,
       hitos: cargado.hitos || {},
       mochila: cargado.mochila || {},
-      perfil: cargado.perfil || null
+      perfil: cargado.perfil || null,
+      plata: cargado.plata || null
     };
     if (datosDesactualizados) guardarEstado();
   } catch(e){
@@ -1760,8 +1789,143 @@ function renderResumen(){
 function renderItinerario(){
   const dias = diasDelViaje();
   document.getElementById("itinerario-resumen").innerHTML = renderResumen();
+  renderPlata();
   document.getElementById("itinerario-lista").innerHTML = dias.map(renderTarjeta).join("");
 }
+
+/* ---------- La plata de cada día (calculadora dentro del plan) ----------
+   Números de la guía /blog/cuanto-dinero-llevar-por-dia-disney/ (datos de Ana, 10 dic 2026):
+   comida por adulto USD 60 en mostradores y 100 con una comida con mesa; chico de 3 a 9 unos USD 30
+   (40 con mesa); un gustito por persona hasta USD 5; Lightning Lane Multi Pass USD 16 a 45 por persona
+   (35 a 45 en las fiestas); estacionamiento USD 35 (gratis en parques de Disney con hotel de Disney y en
+   sus parques acuáticos). Sin entradas, hotel, impuestos ni recuerdos. */
+const PLATA = { adulto:60, adultoMesa:100, chico:30, chicoMesa:40, gustito:5, llMin:16, llMax:45, llFiestasMin:35, estac:35 };
+function plataEsFiestas(iso){ const md = iso.slice(5); return md >= "12-20" || md <= "01-03"; }
+function plataConfig(){
+  const v = state.viaje, perfil = state.perfil || {}, grupo = perfil.grupo || [];
+  const personas = v ? v.personas : 4;
+  const g = state.plata || {};
+  let chicos, bebes;
+  if (Number.isInteger(g.chicos)) chicos = g.chicos;
+  else if (!v) chicos = 2;
+  else chicos = grupo.includes("chicos") ? Math.max(1, Math.floor(personas / 2)) : 0;
+  if (Number.isInteger(g.bebes)) bebes = g.bebes;
+  else bebes = grupo.includes("bebe") ? 1 : 0;
+  bebes = Math.max(0, Math.min(bebes, personas - 1));
+  chicos = Math.max(0, Math.min(chicos, personas - bebes - 1));
+  const adultos = Math.max(1, personas - chicos - bebes);
+  const pres = perfil.presupuesto;
+  const hotel = perfil.hotel;
+  const def = { mesa: pres === "margen", ll: pres === "medio" || pres === "margen", auto: hotel === "otro" };
+  return { personas, adultos, chicos, bebes, hotel,
+    mesa: typeof g.mesa === "boolean" ? g.mesa : def.mesa,
+    ll: typeof g.ll === "boolean" ? g.ll : def.ll,
+    auto: typeof g.auto === "boolean" ? g.auto : def.auto };
+}
+function plataDia(c, iso, cod){
+  const p = PARKS[cod]; if (!p || cod === "LIBRE") return null;
+  const agua = p.clase === "parque-agua";
+  const comidaLo = c.adultos * (c.mesa ? PLATA.adultoMesa : PLATA.adulto) + c.chicos * (c.mesa ? PLATA.chicoMesa : PLATA.chico);
+  const gust = (c.adultos + c.chicos) * PLATA.gustito;
+  let llLo = 0, llHi = 0;
+  if (c.ll && p.complex === "disney" && !agua){
+    const n = c.adultos + c.chicos; // los menores de 3 no necesitan fila rápida
+    llLo = n * (plataEsFiestas(iso) ? PLATA.llFiestasMin : PLATA.llMin); llHi = n * PLATA.llMax;
+  }
+  let est = 0;
+  if (c.auto){
+    const gratisDisney = p.complex === "disney" && (agua || c.hotel === "disney");
+    est = gratisDisney ? 0 : PLATA.estac;
+  }
+  return { complex:p.complex, agua, lo: comidaLo + llLo + est, hi: comidaLo + gust + llHi + est,
+           comida:[comidaLo, comidaLo + gust], ll:[llLo, llHi], est };
+}
+const fmtUSD = n => "USD " + (Math.round(n / 10) * 10).toLocaleString("es-AR");
+function plataRango(a, b){ const x = fmtUSD(a), y = fmtUSD(b); return x === y ? x : `${x} a ${y.replace("USD ", "")}`; }
+function plataCalcular(){
+  const c = plataConfig();
+  const dias = diasDelViaje();
+  let lo = 0, hi = 0, n = 0, nUni = 0, ejDisney = null, ejUni = null;
+  dias.forEach(iso => {
+    const { principal } = parquesDelDia(state.asignaciones[iso] || {});
+    const d = principal ? plataDia(c, iso, principal) : null;
+    if (!d) return;
+    n++; lo += d.lo; hi += d.hi;
+    if (d.complex === "universal"){ nUni++; if (!ejUni && !d.agua) ejUni = d; }
+    else if (!ejDisney && !d.agua) ejDisney = d;
+  });
+  return { c, n, nUni, lo, hi, ejDisney, ejUni, libres: dias.length - n };
+}
+function plataResultadoHTML(){
+  const r = plataCalcular(), c = r.c;
+  if (!r.n) return `<p class="plata-num">Todavía no hay días de parque en el plan.</p>`;
+  const ej = r.ejDisney || r.ejUni;
+  const lineas = [];
+  if (r.ejDisney) lineas.push(`<li>Un día en Disney: <strong>${plataRango(r.ejDisney.lo, r.ejDisney.hi)}</strong></li>`);
+  if (r.ejUni) lineas.push(`<li>Un día en Universal: <strong>${plataRango(r.ejUni.lo, r.ejUni.hi)}</strong>${c.ll ? ", sin Express (cambia mucho según el día)" : ""}</li>`);
+  if (ej){
+    lineas.push(`<li>Comida y gustitos de todos: ${plataRango(ej.comida[0], ej.comida[1])}</li>`);
+    if (c.ll && r.ejDisney) lineas.push(`<li>Multi Pass para ${c.adultos + c.chicos}: ${plataRango(r.ejDisney.ll[0], r.ejDisney.ll[1])} por día de Disney</li>`);
+    if (c.auto) lineas.push(`<li>Estacionamiento: ${c.hotel === "disney" ? "gratis en los parques de Disney; USD 35 en Universal" : "USD 35 por día de parque"}</li>`);
+  }
+  const libres = r.libres > 0 ? ` Los ${r.libres === 1 ? "día libre no se cuenta" : r.libres + " días libres no se cuentan"}.` : "";
+  return `<p class="plata-num">${plataRango(r.lo, r.hi)}<small>en total para sus ${r.n} ${r.n === 1 ? "día" : "días"} de parque.${libres}</small></p>
+    <ul class="plata-lista">${lineas.join("")}</ul>`;
+}
+function renderPlata(){
+  const cont = document.getElementById("itinerario-plata");
+  if (!cont) return;
+  const c = plataConfig();
+  const quien = [`${c.adultos} ${c.adultos === 1 ? "adulto" : "adultos"}`];
+  if (c.chicos) quien.push(`${c.chicos} ${c.chicos === 1 ? "chico" : "chicos"} de 3 a 9`);
+  if (c.bebes) quien.push(`${c.bebes} ${c.bebes === 1 ? "bebé" : "bebés"}`);
+  const chk = (k, txt) => `<label><input type="checkbox" data-plata="${k}"${c[k] ? " checked" : ""}> ${txt}</label>`;
+  const r = plataCalcular();
+  const abierto = cont.querySelector("details.plata") ? cont.querySelector("details.plata").open : false;
+  cont.innerHTML = `
+    <details class="plata"${abierto ? " open" : ""}>
+      <summary><h2>💵 La plata de cada día</h2><span class="plata-tot" id="plata-tot">${r.n ? plataRango(r.lo, r.hi) + " en total" : "Ver la cuenta"}</span></summary>
+      <div class="plata-cuerpo">
+      <p class="plata-intro">Lo que se gasta adentro del parque: comida, gustitos, filas rápidas y estacionamiento. Sin entradas ni hotel.</p>
+      <details class="plata-quienes">
+        <summary>Para ${quien.join(", ")} · cambiar</summary>
+        <div class="fila-num">
+          <label>Chicos de 3 a 9<input type="number" inputmode="numeric" min="0" max="${c.personas - 1}" step="1" value="${c.chicos}" data-plata="chicos"></label>
+          <label>Bebés de 0 a 2<input type="number" inputmode="numeric" min="0" max="${c.personas - 1}" step="1" value="${c.bebes}" data-plata="bebes"></label>
+        </div>
+        <p class="plata-nota">Desde los 10 años comen como adultos. Los bebés no suman: su comida la pueden llevar de afuera.</p>
+      </details>
+      <fieldset class="plata-ops">
+        <legend>¿Qué suman?</legend>
+        ${chk("mesa", "🍽️ Una comida con mesa")}
+        ${chk("ll", "⚡ Lightning Lane Multi Pass")}
+        ${chk("auto", "🚗 Van en auto")}
+      </fieldset>
+      <div class="plata-res" id="plata-res" role="status" aria-live="polite">${plataResultadoHTML()}</div>
+      <p class="plata-nota">Precios sin impuestos (se suman entre 6,5% y 7,5%) y sin recuerdos. El detalle de cada número, en <a href="/blog/cuanto-dinero-llevar-por-dia-disney/">cuánto dinero llevar por día</a>; el viaje completo, en <a href="/herramientas/cuanto-cuesta-disney/">la calculadora del viaje</a>.</p>
+      </div>
+    </details>`;
+}
+document.getElementById("itinerario-plata").addEventListener("change", function(e){
+  const k = e.target.dataset.plata; if (!k) return;
+  const c = plataConfig();
+  const g = Object.assign({ chicos:c.chicos, bebes:c.bebes, mesa:c.mesa, ll:c.ll, auto:c.auto }, state.plata || {});
+  if (k === "chicos" || k === "bebes"){
+    const n = parseInt(e.target.value, 10);
+    g[k] = Number.isInteger(n) && n >= 0 ? n : 0;
+  } else g[k] = e.target.checked;
+  state.plata = g;
+  guardarEstado();
+  if (k === "chicos" || k === "bebes"){
+    renderPlata();
+    const d = document.querySelector("#itinerario-plata details.plata-quienes"); if (d) d.open = true;
+    const inp = document.querySelector(`#itinerario-plata [data-plata="${k}"]`); if (inp) inp.focus();
+  } else {
+    document.getElementById("plata-res").innerHTML = plataResultadoHTML();
+    const r = plataCalcular();
+    document.getElementById("plata-tot").textContent = r.n ? plataRango(r.lo, r.hi) + " en total" : "Ver la cuenta";
+  }
+});
 
 /* ---------- Eventos de la pestaña Itinerario (delegación) ---------- */
 document.getElementById("itinerario-lista").addEventListener("input", function(e){
@@ -1932,7 +2096,8 @@ document.getElementById("input-importar").addEventListener("change", (e) => {
         viajeGuardado: datos.viajeGuardado || null,
         hitos: datos.hitos || {},
         mochila: datos.mochila || {},
-        perfil: datos.perfil || null
+        perfil: datos.perfil || null,
+        plata: datos.plata || null
       };
       guardarEstado();
       document.getElementById("fecha-actualizacion-datos").textContent = state.ultimaActualizacion;
