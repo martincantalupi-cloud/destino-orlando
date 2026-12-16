@@ -26,6 +26,7 @@ REGLAS = [
  (r"Peter Pan's Flight", "peter-pans-flight"),
  (r"Tiana's Bayou Adventure", "tianas-bayou-adventure"),
  (r"Pirates of the Caribbean", "pirates-of-the-caribbean-disney"),
+ (r"it's a small world", "its-a-small-world-disney"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),
