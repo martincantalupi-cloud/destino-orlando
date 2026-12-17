@@ -195,7 +195,7 @@ def main():
                     '<link rel="canonical" href="https://habiaunavezorlando.com/creditos/">', cabeza)
     estilo = ("<style>.creditos{list-style:none;padding:0;display:grid;gap:12px}"
               ".creditos li{display:flex;gap:12px;align-items:center;font-size:.9rem}"
-              ".creditos img{width:120px;height:80px;object-fit:cover;border-radius:8px;flex:none}</style>")
+              ".creditos img{width:120px;height:80px;object-fit:cover;border-radius:8px;flex:none}.creditos span{min-width:0;overflow-wrap:anywhere}</style>")
     cuerpo = (f"<main>{estilo}<h1>Créditos de fotos</h1>"
               "<p class=\"meta\">Estas fotos son de Wikimedia Commons, con licencias libres. "
               "Gracias a sus autores. Las guardamos en nuestro sitio y citamos autor, licencia y original.</p>"
