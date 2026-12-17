@@ -1,0 +1,37 @@
+name: Buscar fotos libres en Wikimedia
+
+on:
+  workflow_dispatch:
+    inputs:
+      categorias:
+        description: 'Categorías de Commons separadas por "|" (ej: Jungle Cruise (Magic Kingdom)|Festival of the Lion King)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bajar-fotos
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar
+        env:
+          CATS: ${{ github.event.inputs.categorias }}
+        run: |
+          IFS='|' read -ra ARR <<< "$CATS"
+          python scripts/buscar_fotos.py "${ARR[@]}"
+      - name: Guardar resultados en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add scripts/busquedas-fotos
+          if git diff --cached --quiet; then echo "Sin cambios."; else git commit -m "Búsqueda de fotos libres en Wikimedia" && git push; fi
