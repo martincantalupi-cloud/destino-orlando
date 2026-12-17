@@ -702,6 +702,14 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
   #vista-empezar .paso main > *:not(picture){ grid-column:2; }
   #vista-empezar .paso main h1{ font-size:clamp(2.6rem,3.6vw,3.6rem); }
 }
+
+/* Tarjeta de cuenta regresiva para compartir (17 dic) */
+.tc-caja{ margin:14px 0 4px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.tc-panel{ margin:12px 0 18px; padding:16px; border-radius:16px; background:var(--lavender, #EAE6FF); display:grid; gap:12px; justify-items:start; }
+.tc-panel img{ width:100%; max-width:220px; height:auto; border-radius:14px; box-shadow:0 8px 24px rgba(39,32,95,.25); }
+.tc-panel p{ margin:0; color:var(--indigo); }
+.tc-acciones{ display:flex; flex-wrap:wrap; gap:10px; }
+.ld-cuenta-res .tc-boton{ margin-top:10px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "logo": "https://habiaunavezorlando.com/marca/icono-512.png", "description": "Planificador independiente de viajes a Disney World y Universal Orlando, en español."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "inLanguage": "es"}</script>
 <style>/* idiomas */
@@ -908,7 +916,7 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
       <a class="btn" href="/blog/">Ver todas las guías</a>
     </section>
 
-    <section class="ld-cuenta" aria-labelledby="ld-cuando">
+    <section id="cuando" class="ld-cuenta" aria-labelledby="ld-cuando">
       <div class="ld-cuenta-in">
         <h2 id="ld-cuando">¿Cuándo viajan?</h2>
         <form id="form-cuenta" class="ld-cuenta-form" novalidate>
@@ -2632,7 +2640,7 @@ document.getElementById("form-cuenta").addEventListener("submit", (e) => {
     res.innerHTML = `<strong>¡Es hoy!</strong><span class="cuenta-para">Que sea como lo soñaron.</span>${cta}`;
   } else {
     const titulo = faltan === 1 ? "Falta 1 día" : `Faltan <span id="cuenta-num">${faltan}</span> días`;
-    res.innerHTML = `<strong>${titulo}</strong><span class="cuenta-para" id="cuenta-para" aria-live="off">${FRASES_CUENTA[0]}</span>${cta}`;
+    res.innerHTML = `<strong>${titulo}</strong><span class="cuenta-para" id="cuenta-para" aria-live="off">${FRASES_CUENTA[0]}</span>${cta}<span class="tc-caja"><button type="button" class="btn light tc-boton" data-tarjeta-cuenta="portada">📲 Hacer la tarjeta para compartir</button></span>`;
     rotacionCuenta = setInterval(siguienteFrase, ROTACION_MS);
     if (faltan > 1) animarCuenta(faltan);
   }
@@ -3086,6 +3094,7 @@ function vistaAntesDeViajar(f){
       <p class="hoy-grande">${faltan === 1 ? "Falta 1 día" : `Faltan <span class="hoy-num" data-n="${faltan}">${faltan}</span> días`}</p>
       <p class="hoy-sub">para su llegada a Orlando: ${formatearFecha(llegada).toLowerCase()}.</p>
     </div>
+    <div class="tc-caja"><button type="button" class="btn" data-tarjeta-cuenta="plan">📲 Tarjeta para compartir</button></div>
     ${siguiente ? `<div class="hoy-proximo"><p class="eyebrow">Lo próximo</p><p><strong>${siguiente.emoji} ${siguiente.titulo}</strong> · ${faltan - siguiente.dias <= 0 ? "hoy" : "en " + (faltan - siguiente.dias) + " días"}</p></div>` : ""}
     <div class="hoy-consejo"><span aria-hidden="true">💡</span> <span><strong>Consejo de hoy:</strong> ${consejo}</span></div>
     ${barraProgreso()}
@@ -3204,6 +3213,105 @@ function actualizarProgreso(){
   cont.querySelector(".hoy-todo-listo").hidden = listos !== total;
   return listos === total;
 }
+
+/* ---------- Tarjeta de cuenta regresiva para compartir (historia 1080×1920) ---------- */
+function parquesParaTarjeta(){
+  if (!state || !state.viaje || !Array.isArray(state.viaje.dias)) return [];
+  const vistos = [];
+  state.viaje.dias.forEach(iso => {
+    const a = state.asignaciones[iso] || {};
+    [a.parque, a.hopper ? a.parque2 : null].forEach(c => { if (c && c !== "LIBRE" && PARKS[c] && !vistos.includes(c)) vistos.push(c); });
+  });
+  return vistos.map(c => PARKS[c].emoji + " " + PARKS[c].nombre);
+}
+function dibujarTarjetaCuenta(llegadaISO, parques, titulo){
+  const W = 1080, H = 1920, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#1B1646"); g.addColorStop(0.55, "#27205F"); g.addColorStop(1, "#5A43C4");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // Estrellas fijas (sin azar: la misma tarjeta para la misma fecha)
+  let s = 7;
+  const azar = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 90; i++){
+    let px = azar() * W, py = azar() * H, r = 1.5 + azar() * 3.5;
+    if (px > 120 && px < W - 120 && py > 90 && py < H - 70) px = px < W / 2 ? px * 0.11 : W - (W - px) * 0.11; // el centro queda libre para el texto
+    x.globalAlpha = 0.35 + azar() * 0.6;
+    x.fillStyle = i % 9 === 0 ? "#F2B84B" : "#FFF8EA";
+    x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+  }
+  x.globalAlpha = 1;
+  const serif = 'Georgia, "Times New Roman", serif', sans = 'Arial, Helvetica, sans-serif';
+  x.textAlign = "center"; x.fillStyle = "#FFF8EA";
+  x.font = `italic 46px ${serif}`;
+  x.fillText("Había una vez Orlando", W / 2, 170);
+  if (titulo){ x.font = `700 44px ${sans}`; x.fillStyle = "#85E8D7"; x.fillText(titulo.slice(0, 34), W / 2, 250); x.fillStyle = "#FFF8EA"; }
+  const faltan = Math.max(0, diasRestantes(llegadaISO));
+  let y = parques.length ? 450 : 600;
+  if (faltan === 0){
+    x.font = `700 200px ${serif}`; x.fillText("¡Es hoy!", W / 2, 760); y = 820;
+  } else {
+    x.font = `64px ${serif}`; x.fillText(faltan === 1 ? "Falta" : "Faltan", W / 2, y);
+    const num = String(faltan);
+    x.font = `700 ${num.length > 2 ? 380 : 460}px ${serif}`; x.fillStyle = "#85E8D7";
+    x.shadowColor = "rgba(133,232,215,.45)"; x.shadowBlur = 40;
+    x.fillText(num, W / 2, y + 420);
+    x.shadowBlur = 0; x.fillStyle = "#FFF8EA";
+    x.font = `64px ${serif}`; x.fillText(faltan === 1 ? "día para Orlando" : "días para Orlando", W / 2, y + 530);
+    y = y + 530;
+  }
+  x.font = `38px ${sans}`; x.globalAlpha = 0.9;
+  x.fillText("Llegamos el " + formatearFecha(llegadaISO).toLowerCase() + " de " + llegadaISO.slice(0, 4), W / 2, y + 90);
+  x.globalAlpha = 1;
+  if (parques.length){
+    x.font = `700 34px ${sans}`; x.fillStyle = "#F2B84B";
+    x.fillText("NOS ESPERAN", W / 2, y + 200);
+    x.fillStyle = "#FFF8EA"; x.font = `44px ${sans}`;
+    const lista = parques.length > 6 ? parques.slice(0, 5).concat(["y " + (parques.length - 5) + " más"]) : parques;
+    lista.forEach((p, i) => x.fillText(p, W / 2, y + 275 + i * 64));
+  }
+  x.font = `italic 44px ${serif}`; x.fillStyle = "#FFF8EA";
+  x.fillText("Que sea como lo soñaron", W / 2, H - 190);
+  x.font = `700 36px ${sans}`; x.fillStyle = "#85E8D7";
+  x.fillText("habiaunavezorlando.com", W / 2, H - 120);
+  return c;
+}
+let tarjetaURL = null;
+function abrirTarjetaCuenta(boton, llegadaISO, conPlan){
+  const caja = boton.closest(".tc-caja") || boton.parentElement;
+  let panel = caja.nextElementSibling && caja.nextElementSibling.classList.contains("tc-panel") ? caja.nextElementSibling : null;
+  if (!panel){ panel = document.createElement("div"); panel.className = "tc-panel"; caja.after(panel); }
+  const pl = conPlan ? planActivo() : null;
+  const titulo = pl && pl.nombre && !/^mi viaje/i.test(pl.nombre) ? pl.nombre : "";
+  const lienzo = dibujarTarjetaCuenta(llegadaISO, conPlan ? parquesParaTarjeta() : [], titulo);
+  const faltan = Math.max(0, diasRestantes(llegadaISO));
+  const texto = faltan === 0 ? "¡Hoy llegamos a Orlando! ✨" : `¡Faltan ${faltan} ${faltan === 1 ? "día" : "días"} para Orlando! ✨ Armen su cuenta regresiva en https://habiaunavezorlando.com/#cuando`;
+  lienzo.toBlob(blob => {
+    if (!blob){ avisar("No pudimos armar la imagen en este navegador."); return; }
+    if (tarjetaURL) URL.revokeObjectURL(tarjetaURL);
+    tarjetaURL = URL.createObjectURL(blob);
+    const archivo = new File([blob], "cuenta-regresiva-orlando.png", { type:"image/png" });
+    const puede = !!(navigator.canShare && navigator.canShare({ files:[archivo] }));
+    panel.innerHTML = `<img src="${tarjetaURL}" alt="Tarjeta: ${faltan === 0 ? "hoy llegan a Orlando" : `faltan ${faltan} días para Orlando`}" width="1080" height="1920">
+      <p>Lista para sus historias o para mandarla por WhatsApp.</p>
+      <div class="tc-acciones">${puede ? `<button type="button" class="btn" data-tc="compartir">📲 Compartir</button>` : ""}<a class="btn${puede ? " light" : ""}" href="${tarjetaURL}" download="cuenta-regresiva-orlando.png">⬇️ Descargar imagen</a></div>`;
+    const bc = panel.querySelector('[data-tc="compartir"]');
+    if (bc) bc.addEventListener("click", () => {
+      navigator.share({ files:[archivo], text:texto }).catch(err => { if (err && err.name !== "AbortError") avisar("No se pudo compartir. Prueben con Descargar imagen."); });
+    });
+    panel.querySelector("img").scrollIntoView({ block:"nearest", behavior: MOVIMIENTO ? "smooth" : "auto" });
+  }, "image/png");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tarjeta-cuenta]");
+  if (!b) return;
+  const desdePlan = b.dataset.tarjetaCuenta === "plan";
+  const fecha = desdePlan ? (state && state.viaje && state.viaje.fechaLlegada) : fechaCuenta;
+  if (!fecha){ avisar("Elijan primero la fecha de llegada."); return; }
+  abrirTarjetaCuenta(b, fecha, desdePlan);
+});
+
 function decorarHoy(){
   const hero = document.querySelector("#pantalla-hoy .hoy-hero");
   if (hero && typeof sembrarEstrellas === "function" && typeof MOVIMIENTO !== "undefined" && MOVIMIENTO) sembrarEstrellas(hero, 9);
