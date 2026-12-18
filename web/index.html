@@ -705,6 +705,8 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
 
 /* Tarjeta de cuenta regresiva para compartir (17 dic) */
 .tc-caja{ margin:14px 0 4px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.ab-label{ display:block; font-weight:700; margin:10px 0 4px; }
+.ab-link{ width:100%; max-width:100%; min-height:44px; font-size:.95rem; padding:8px 10px; border:2px solid #C9C2DD; border-radius:12px; background:#fff; color:#201D35; }
 .tc-panel{ margin:12px 0 18px; padding:16px; border-radius:16px; background:var(--lavender, #EAE6FF); display:grid; gap:12px; justify-items:start; }
 .tc-panel img{ width:100%; max-width:220px; height:auto; border-radius:14px; box-shadow:0 8px 24px rgba(39,32,95,.25); }
 .tc-panel p{ margin:0; color:var(--indigo); }
@@ -3094,7 +3096,7 @@ function vistaAntesDeViajar(f){
       <p class="hoy-grande">${faltan === 1 ? "Falta 1 día" : `Faltan <span class="hoy-num" data-n="${faltan}">${faltan}</span> días`}</p>
       <p class="hoy-sub">para su llegada a Orlando: ${formatearFecha(llegada).toLowerCase()}.</p>
     </div>
-    <div class="tc-caja"><button type="button" class="btn" data-tarjeta-cuenta="plan">📲 Tarjeta para compartir</button></div>
+    <div class="tc-caja"><button type="button" class="btn" data-tarjeta-cuenta="plan">📲 Tarjeta para compartir</button>${botonAbuelos()}</div>
     ${siguiente ? `<div class="hoy-proximo"><p class="eyebrow">Lo próximo</p><p><strong>${siguiente.emoji} ${siguiente.titulo}</strong> · ${faltan - siguiente.dias <= 0 ? "hoy" : "en " + (faltan - siguiente.dias) + " días"}</p></div>` : ""}
     <div class="hoy-consejo"><span aria-hidden="true">💡</span> <span><strong>Consejo de hoy:</strong> ${consejo}</span></div>
     ${barraProgreso()}
@@ -3188,6 +3190,7 @@ function vistaDuranteViaje(f){
     ${aloj ? `<div class="hoy-dato"><span aria-hidden="true">🛏️</span> <span><strong>Esta noche duermen en:</strong> ${escaparHTML(aloj)}</span></div>` : ""}
     ${notas ? `<div class="hoy-dato"><span aria-hidden="true">📝</span> <span><strong>Sus notas:</strong> ${escaparHTML(notas)}</span></div>` : ""}
     ${mananaHTML}
+    ${simulado ? "" : `<div class="tc-caja">${botonAbuelos()}</div>`}
     <a class="btn" href="#itinerario">Ver todo el plan</a>
     ${simulado && f.idx + 1 < f.dias.length ? ` <button type="button" class="btn secundario" data-simular="siguiente">Ver el día siguiente</button>` : ""}`;
 }
@@ -3303,6 +3306,45 @@ function abrirTarjetaCuenta(boton, llegadaISO, conPlan){
     panel.querySelector("img").scrollIntoView({ block:"nearest", behavior: MOVIMIENTO ? "smooth" : "auto" });
   }, "image/png");
 }
+/* Modo abuelos por link: el plan (nombre, fecha y parque de cada día; sin notas ni hotel) viaja después del # del link,
+   así que nunca llega al servidor. La página /abuelos/ lo muestra en letra grande con el día de hoy en hora de Orlando.
+   Queda apagado hasta que Martín decida si va gratis o con el Pase; para probarlo: ?abuelos en la dirección. */
+const ABUELOS_ABIERTO = false;
+function abuelosVisible(){ try { return ABUELOS_ABIERTO || /[?&]abuelos\b/.test(location.search); } catch(e){ return ABUELOS_ABIERTO; } }
+function botonAbuelos(){
+  if (!abuelosVisible() || !state || !state.viaje || !Array.isArray(state.viaje.dias) || !state.viaje.dias.length) return "";
+  return `<button type="button" class="btn light" data-abuelos>👵 Link para los abuelos</button>`;
+}
+function linkAbuelos(){
+  const v = state.viaje;
+  const pl = planActivo();
+  const d = v.dias.map(iso => { const { principal, visita } = parquesDelDia(state.asignaciones[iso] || {}); return [principal, visita].filter(Boolean).join("+"); });
+  const datos = { v:1, n:(pl && pl.nombre) || "", f:v.fechaLlegada || null, d };
+  const bytes = new TextEncoder().encode(JSON.stringify(datos));
+  let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return location.origin + "/abuelos/#v=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-abuelos]");
+  if (!b || !state || !state.viaje) return;
+  const url = linkAbuelos();
+  const texto = "Sigan nuestro viaje a Orlando día por día, en letra grande 💜";
+  const caja = b.closest(".tc-caja") || b.parentElement;
+  let panel = caja.parentElement.querySelector(".ab-panel");
+  if (!panel){ panel = document.createElement("div"); panel.className = "tc-panel ab-panel"; caja.after(panel); }
+  panel.innerHTML = `<p><strong>Listo el link para los abuelos.</strong> Ven el plan en letra grande: cuántos días faltan y, durante el viaje, dónde están hoy y la hora de Orlando. No tienen que instalar nada.</p>
+    <label class="ab-label" for="ab-link">El link</label><input id="ab-link" class="ab-link" type="text" readonly value="${escaparHTML(url)}">
+    <div class="tc-acciones">${navigator.share ? `<button type="button" class="btn" data-ab="compartir">📲 Mandar por WhatsApp u otra app</button>` : ""}<button type="button" class="btn${navigator.share ? " light" : ""}" data-ab="copiar">📋 Copiar el link</button><a class="btn light" href="${escaparHTML(url)}" target="_blank" rel="noopener">👀 Ver cómo lo ven</a></div>
+    <p class="hoy-nota">Si cambian el plan, manden un link nuevo. El plan viaja dentro del link: no lo guardamos en ningún lado.</p>`;
+  const bc = panel.querySelector('[data-ab="compartir"]');
+  if (bc) bc.addEventListener("click", () => { navigator.share({ title:"Nuestro viaje a Orlando", text:texto, url }).catch(err => { if (err && err.name !== "AbortError") avisar("No se pudo compartir. Prueben con Copiar el link."); }); });
+  panel.querySelector('[data-ab="copiar"]').addEventListener("click", () => {
+    const inp = panel.querySelector(".ab-link");
+    const ok = () => avisar("Link copiado. Péguenlo en el chat de la familia.");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok).catch(() => { inp.select(); try { document.execCommand("copy"); ok(); } catch(err){ avisar("Mantengan apretado el link para copiarlo."); } });
+    else { inp.select(); try { document.execCommand("copy"); ok(); } catch(err){ avisar("Mantengan apretado el link para copiarlo."); } }
+  });
+});
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-tarjeta-cuenta]");
   if (!b) return;
