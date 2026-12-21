@@ -31,6 +31,7 @@ REGLAS = [
  (r"Mickey &amp; Minnie's Runaway Railway", "mickey-minnies-runaway-railway"),
  (r"Revenge of the Mummy", "revenge-of-the-mummy-universal"),
  (r"MEN IN BLACK Alien Attack", "men-in-black-alien-attack"),
+ (r"The Simpsons Ride", "the-simpsons-ride-universal"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),
