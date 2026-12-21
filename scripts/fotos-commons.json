@@ -1088,5 +1088,35 @@
   "licencia": "Public domain",
   "licencia_url": "",
   "archivo": "jungle-cruise-christmas.jpg"
+ },
+ "Krustyland_Orlando.jpg": {
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/51/Krustyland_Orlando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Krustyland_Orlando.jpg/960px-Krustyland_Orlando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Krustyland_Orlando.jpg",
+  "ancho": 1920,
+  "autor": "Mel 23",
+  "licencia": "Public domain",
+  "licencia_url": "",
+  "archivo": "krustyland-orlando.jpg"
+ },
+ "The_Simpsons_Ride.jpg": {
+  "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/The_Simpsons_Ride.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/The_Simpsons_Ride.jpg/960px-The_Simpsons_Ride.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_Simpsons_Ride.jpg",
+  "ancho": 2268,
+  "autor": "Eden, Janine and Jim",
+  "licencia": "CC BY 2.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.0",
+  "archivo": "the-simpsons-ride.jpg"
+ },
+ "The_Simpsons_Ride_May_9,_2008.jpg": {
+  "original": "https://upload.wikimedia.org/wikipedia/commons/0/08/The_Simpsons_Ride_May_9%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/The_Simpsons_Ride_May_9%2C_2008.jpg/960px-The_Simpsons_Ride_May_9%2C_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_Simpsons_Ride_May_9,_2008.jpg",
+  "ancho": 3307,
+  "autor": "Joe Shlabotnik",
+  "licencia": "CC BY 2.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/2.0",
+  "archivo": "the-simpsons-ride-may-9-2008.jpg"
  }
 }
