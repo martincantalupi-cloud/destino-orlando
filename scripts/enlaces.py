@@ -28,6 +28,7 @@ REGLAS = [
  (r"Pirates of the Caribbean", "pirates-of-the-caribbean-disney"),
  (r"it's a small world", "its-a-small-world-disney"),
  (r"Jungle Cruise", "jungle-cruise-disney"),
+ (r"Disney y Universal en el mismo viaje", "disney-y-universal-mismo-viaje"),
  (r"Mickey &amp; Minnie's Runaway Railway", "mickey-minnies-runaway-railway"),
  (r"Revenge of the Mummy", "revenge-of-the-mummy-universal"),
  (r"MEN IN BLACK Alien Attack", "men-in-black-alien-attack"),
