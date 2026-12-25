@@ -34,6 +34,7 @@ REGLAS = [
  (r"MEN IN BLACK Alien Attack", "men-in-black-alien-attack"),
  (r"The Simpsons Ride", "the-simpsons-ride-universal"),
  (r"Despicable Me Minion Mayhem|Minion Mayhem", "minion-mayhem-universal"),
+ (r"The Amazing Adventures of Spider-Man", "amazing-adventures-of-spider-man"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),
