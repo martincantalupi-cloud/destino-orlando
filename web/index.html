@@ -3360,7 +3360,7 @@ function abrirTarjetaCuenta(boton, llegadaISO, conPlan){
 /* Modo abuelos por link: el plan (nombre, fecha y parque de cada día; sin notas ni hotel) viaja después del # del link,
    así que nunca llega al servidor. La página /abuelos/ lo muestra en letra grande con el día de hoy en hora de Orlando.
    Queda apagado hasta que Martín decida si va gratis o con el Pase; para probarlo: ?abuelos en la dirección. */
-const ABUELOS_ABIERTO = false;
+const ABUELOS_ABIERTO = true;
 function abuelosVisible(){ try { return ABUELOS_ABIERTO || /[?&]abuelos\b/.test(location.search); } catch(e){ return ABUELOS_ABIERTO; } }
 function botonAbuelos(){
   if (!abuelosVisible() || !state || !state.viaje || !Array.isArray(state.viaje.dias) || !state.viaje.dias.length) return "";
