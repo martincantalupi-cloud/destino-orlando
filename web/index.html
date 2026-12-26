@@ -712,6 +712,14 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
 .tc-panel p{ margin:0; color:var(--indigo); }
 .tc-acciones{ display:flex; flex-wrap:wrap; gap:10px; }
 .ld-cuenta-res .tc-boton{ margin-top:10px; }
+.sirvio{ background:var(--lavender); border-radius:var(--radius-card); padding:18px 16px; margin:18px 0 8px; text-align:center; }
+.sirvio h2{ margin:0 0 4px; font-size:1.3rem; color:var(--indigo); }
+.sirvio p{ margin:0 0 12px; color:var(--ink); }
+.sirvio-botones{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.sirvio-botones button{ min-height:48px; min-width:44px; padding:10px 18px; border-radius:999px; border:2px solid var(--indigo); background:var(--paper); color:var(--indigo); font:700 1rem var(--font-body); cursor:pointer; }
+.sirvio-botones button:hover{ background:var(--indigo); color:var(--cream); }
+.sirvio-botones button:focus-visible{ outline:3px solid var(--violet); outline-offset:3px; }
+.sirvio-gracias{ font-weight:700; color:var(--indigo); margin:0; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "logo": "https://habiaunavezorlando.com/marca/icono-512.png", "description": "Planificador independiente de viajes a Disney World y Universal Orlando, en español."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "inLanguage": "es"}</script>
 <style>/* idiomas */
@@ -1145,6 +1153,7 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
     <div id="itinerario-resumen"></div>
     <div id="itinerario-plata"></div>
     <div id="itinerario-lista"></div>
+    <div id="itinerario-sirvio"></div>
   </section>
 
   <!-- ===================== INFO ===================== -->
@@ -1482,7 +1491,8 @@ function cargarEstado(){
       hitos: cargado.hitos || {},
       mochila: cargado.mochila || {},
       perfil: cargado.perfil || null,
-      plata: cargado.plata || null
+      plata: cargado.plata || null,
+      sirvio: cargado.sirvio || null
     };
     if (datosDesactualizados) guardarEstado();
   } catch(e){
@@ -1796,11 +1806,52 @@ function renderResumen(){
     </div>`;
 }
 
+/* «¿Les sirvió este plan?»: un toque al final del itinerario, solo en el plan propio.
+   No guarda quién responde: la respuesta queda en este navegador (para no volver a preguntar)
+   y se cuenta como una visita a /te-sirvio/si/, /te-sirvio/mas-o-menos/ o /te-sirvio/no/
+   en Web Analytics de Cloudflare (sin cookies, solo totales). */
+const SIRVIO_OPCIONES = { si:"👍 Sí, mucho", "mas-o-menos":"🤔 Más o menos", no:"👎 No tanto" };
+const SIRVIO_GRACIAS = {
+  si:"¡Qué alegría! Gracias por contarnos. 💜",
+  "mas-o-menos":"Gracias por contarnos. Lo vamos a seguir mejorando para que les sirva más.",
+  no:"Gracias por la sinceridad. Lo vamos a seguir mejorando."
+};
+function renderSirvio(){
+  const caja = document.getElementById("itinerario-sirvio");
+  if (!caja) return;
+  if (!state || !state.viaje){ caja.innerHTML = ""; return; }
+  const r = state.sirvio && SIRVIO_GRACIAS[state.sirvio.r] ? state.sirvio.r : "";
+  caja.innerHTML = r
+    ? `<div class="sirvio" role="status"><p class="sirvio-gracias">${SIRVIO_GRACIAS[r]}</p></div>`
+    : `<div class="sirvio"><h2>¿Les sirvió este plan?</h2><p>Un toque y nos ayudan a mejorarlo para otras familias.</p>
+       <div class="sirvio-botones">${Object.keys(SIRVIO_OPCIONES).map(k => `<button type="button" data-sirvio="${k}">${SIRVIO_OPCIONES[k]}</button>`).join("")}</div></div>`;
+}
+function contarSirvio(r){
+  try {
+    const f = document.createElement("iframe");
+    f.src = "/te-sirvio/" + r + "/"; f.title = "Respuesta"; f.hidden = true; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+    document.body.appendChild(f);
+    setTimeout(() => { try { f.remove(); } catch(e){} }, 15000);
+  } catch(e){}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sirvio]");
+  if (!b || !state || !state.viaje) return;
+  const r = b.getAttribute("data-sirvio");
+  if (!SIRVIO_GRACIAS[r]) return;
+  state.sirvio = { r, cuando: new Date().toISOString().slice(0, 10) };
+  guardarEstado();
+  contarSirvio(r);
+  renderSirvio();
+  const g = document.querySelector("#itinerario-sirvio .sirvio"); if (g){ g.tabIndex = -1; try { g.focus({ preventScroll:true }); } catch(e){} }
+});
+
 function renderItinerario(){
   const dias = diasDelViaje();
   document.getElementById("itinerario-resumen").innerHTML = renderResumen();
   renderPlata();
   document.getElementById("itinerario-lista").innerHTML = dias.map(renderTarjeta).join("");
+  renderSirvio();
 }
 
 /* ---------- La plata de cada día (calculadora dentro del plan) ----------
