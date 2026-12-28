@@ -720,6 +720,15 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
 .sirvio-botones button:hover{ background:var(--indigo); color:var(--cream); }
 .sirvio-botones button:focus-visible{ outline:3px solid var(--violet); outline-offset:3px; }
 .sirvio-gracias{ font-weight:700; color:var(--indigo); margin:0; }
+.instalar{ background:var(--paper); border:2px solid var(--lavender); border-radius:var(--radius-card); padding:16px; margin:0 0 16px; display:flex; gap:12px; align-items:flex-start; }
+.instalar-ico{ font-size:1.8rem; line-height:1; flex:none; }
+.instalar h2{ margin:0 0 4px; font-size:1.15rem; color:var(--indigo); }
+.instalar p{ margin:0 0 10px; color:var(--ink); }
+.instalar ol{ margin:0 0 10px; padding-left:1.2em; }
+.instalar-botones{ display:flex; flex-wrap:wrap; gap:8px; }
+.instalar-botones button{ min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid var(--indigo); background:var(--paper); color:var(--indigo); font:700 .95rem var(--font-body); cursor:pointer; }
+.instalar-botones .instalar-si{ background:var(--indigo); color:var(--cream); }
+.instalar-botones button:focus-visible{ outline:3px solid var(--violet); outline-offset:3px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "logo": "https://habiaunavezorlando.com/marca/icono-512.png", "description": "Planificador independiente de viajes a Disney World y Universal Orlando, en español."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Había una vez Orlando", "url": "https://habiaunavezorlando.com/", "inLanguage": "es"}</script>
 <style>/* idiomas */
@@ -1151,6 +1160,7 @@ body.varita, body.varita a, body.varita button{ cursor:url("data:image/svg+xml,%
   <!-- ===================== ITINERARIO ===================== -->
   <section id="pantalla-itinerario" class="pantalla activa">
     <div id="itinerario-resumen"></div>
+    <div id="itinerario-instalar"></div>
     <div id="itinerario-plata"></div>
     <div id="itinerario-lista"></div>
     <div id="itinerario-sirvio"></div>
@@ -1492,7 +1502,8 @@ function cargarEstado(){
       mochila: cargado.mochila || {},
       perfil: cargado.perfil || null,
       plata: cargado.plata || null,
-      sirvio: cargado.sirvio || null
+      sirvio: cargado.sirvio || null,
+      instalarNo: cargado.instalarNo || null
     };
     if (datosDesactualizados) guardarEstado();
   } catch(e){
@@ -1846,12 +1857,56 @@ document.addEventListener("click", e => {
   const g = document.querySelector("#itinerario-sirvio .sirvio"); if (g){ g.tabIndex = -1; try { g.focus({ preventScroll:true }); } catch(e){} }
 });
 
+/* Aviso para instalar la app en el celular (Tomás y Emi, 28 dic 2026).
+   Solo en el plan propio, en celular o tableta y en el sitio propio (no en el visor de Claude).
+   Android y Chrome: botón que abre el aviso del navegador (beforeinstallprompt).
+   iPhone con Safari: dos pasos (Compartir → Agregar a inicio), porque Safari no tiene botón.
+   No aparece si ya está instalada, ni si la familia tocó «Ahora no» (se guarda en el plan). */
+let pedidoInstalar = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; try { renderInstalar(); } catch(err){} });
+window.addEventListener("appinstalled", () => { pedidoInstalar = null; try { renderInstalar(); } catch(err){} });
+function yaInstalada(){
+  try { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch(e){ return false; }
+}
+function esIphoneSafari(){
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+}
+function esPantallaTactil(){ try { return window.matchMedia("(pointer: coarse)").matches; } catch(e){ return false; } }
+function renderInstalar(){
+  const caja = document.getElementById("itinerario-instalar");
+  if (!caja) return;
+  const forzar = /[?&]ver-instalar=(android|iphone)/.exec(location.search);
+  const modo = forzar ? forzar[1] : (pedidoInstalar ? "android" : (esIphoneSafari() ? "iphone" : ""));
+  if (!state || !state.viaje || state.instalarNo || (!forzar && (yaInstalada() || enMarcoAjeno() || !esPantallaTactil())) || !modo){ caja.innerHTML = ""; return; }
+  const titulo = `<h2>Lleven su plan en el celular</h2>`;
+  const texto = `<p>Instálenlo como una app: queda en la pantalla de inicio y se abre con un toque, con el plan de cada día a mano en el parque.</p>`;
+  const pasos = modo === "android"
+    ? `<div class="instalar-botones"><button type="button" class="instalar-si" data-instalar="si">📲 Instalar</button><button type="button" data-instalar="no">Ahora no</button></div>`
+    : `<ol><li>Toquen <strong>Compartir</strong> en Safari (el cuadrado con la flecha hacia arriba). En los iPhone más nuevos, primero toquen el botón de los tres puntos <strong>···</strong>.</li><li>Elijan <strong>Agregar a inicio</strong> (si no aparece, bajen hasta el final de la lista) y toquen <strong>Agregar</strong>.</li></ol><div class="instalar-botones"><button type="button" data-instalar="no">Listo, ya está</button><button type="button" data-instalar="no">Ahora no</button></div>`;
+  caja.innerHTML = `<div class="instalar" role="region" aria-label="Instalar la app"><span class="instalar-ico" aria-hidden="true">📲</span><div>${titulo}${texto}${pasos}</div></div>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-instalar]");
+  if (!b || !state) return;
+  if (b.getAttribute("data-instalar") === "si" && pedidoInstalar){
+    const p = pedidoInstalar; pedidoInstalar = null;
+    try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "dismissed"){ state.instalarNo = new Date().toISOString().slice(0, 10); guardarEstado(); } } catch(err){}
+    renderInstalar(); return;
+  }
+  state.instalarNo = new Date().toISOString().slice(0, 10);
+  guardarEstado();
+  renderInstalar();
+});
+
 function renderItinerario(){
   const dias = diasDelViaje();
   document.getElementById("itinerario-resumen").innerHTML = renderResumen();
   renderPlata();
   document.getElementById("itinerario-lista").innerHTML = dias.map(renderTarjeta).join("");
   renderSirvio();
+  renderInstalar();
 }
 
 /* ---------- La plata de cada día (calculadora dentro del plan) ----------
