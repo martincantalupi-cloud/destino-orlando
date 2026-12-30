@@ -58,6 +58,8 @@ REGLAS = [
  (r"Alien Swirling Saucers", "alien-swirling-saucers"),
  (r"Spaceship Earth", "spaceship-earth-epcot"),
  (r"The American Adventure", "the-american-adventure-epcot"),
+ (r"Test Track", "test-track-epcot"),
+ (r"Doctor Doom's Fearfall|Doctor Doom’s Fearfall", "doctor-dooms-fearfall"),
  (r"Rider Switch|cambio de padres", "cambio-de-padres-rider-switch"),
  (r"Lightning Lane", "vale-la-pena-lightning-lane"),
  (r"alturas? mínimas?", "alturas-minimas-disney"),
