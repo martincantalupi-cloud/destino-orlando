@@ -1,6 +1,8 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"Buzz Lightyear(?:'s Space Ranger Spin)?", "buzz-lightyear-space-ranger-spin"),
+ (r"Dumbo(?: the Flying Elephant)?", "dumbo-magic-kingdom"),
  (r"Monsters Unchained(?:: The Frankenstein Experiment)?", "monsters-unchained-frankenstein-experiment"),
  (r"Mine-Cart Madness", "mine-cart-madness"),
  (r"Gran Fiesta Tour(?: Starring The Three Caballeros)?", "gran-fiesta-tour-epcot"),
