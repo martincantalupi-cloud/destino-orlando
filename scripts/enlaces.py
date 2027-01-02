@@ -1,6 +1,9 @@
 import re, glob, os, sys, collections
 os.chdir(sys.argv[1])
 REGLAS = [
+ (r"Prince Charming Regal Carrousel", "prince-charming-regal-carrousel"),
+ (r"(?:The )?Barnstormer", "the-barnstormer-magic-kingdom"),
+ (r"Tomorrowland Speedway", "tomorrowland-speedway"),
  (r"Buzz Lightyear(?:'s Space Ranger Spin)?", "buzz-lightyear-space-ranger-spin"),
  (r"Dumbo(?: the Flying Elephant)?", "dumbo-magic-kingdom"),
  (r"Monsters Unchained(?:: The Frankenstein Experiment)?", "monsters-unchained-frankenstein-experiment"),
